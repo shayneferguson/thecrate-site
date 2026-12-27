@@ -56,9 +56,8 @@ const shots={
 function portrait(p,t){
  const [f,x]=shots[p.id][t];
  const art=x?'<img class="ink" alt="" src="'+asset('ink-'+f)+'">':'';
- return '<span class="shot"><img alt="" src="'+asset(x?'look-'+f:f)+'">'+art+'<video class="portrait" muted playsinline loop preload="none" aria-hidden="true" data-src="store/assets/'+(f==='B1'?'quiet-B1':f)+'.mp4"></video></span>';
+ return '<span class="shot"><img alt="" src="'+asset(x?'look-'+f:f)+'">'+art+'</span>';
 }
-
 
 collection('all');
 document.addEventListener('click',e=>{
@@ -110,7 +109,7 @@ function product(p,type,fromLook=false,chosen='',qty=1){
   if(p===items[0]&&type==='hoodie'){
    views.B1=views.Campaign;
    delete views.Campaign;
-   views.B4=views.B1.replace('quiet-B1.', 'B4.').replace('B1.', 'B4.');
+   views.B4=views.B1.replace('B1.', 'B4.');
   }
   $('#views').innerHTML='';
   for(const label in views){
@@ -118,12 +117,6 @@ function product(p,type,fromLook=false,chosen='',qty=1){
    btn.textContent=({B1:'01',B4:'02'})[label]||label;
    btn.onclick=()=>{
     $('#image').innerHTML=views[label];
-    if($('#image video')){
-     const control=document.createElement('button');
-     control.className='motion';
-     control.onclick=()=>toggleMotion(!paused);
-     $('#image').append(control);
-    }
     for(const el of $('#views').children)el.setAttribute('aria-pressed',el===btn);
    };
    $('#views').append(btn);
@@ -190,56 +183,7 @@ hero.append(pauseMotion);
 const panels=[hero,...document.querySelectorAll('#looks button')];
 const visible=new Set();
 let paused=reduce.matches || !!navigator.connection?.saveData;
-const collectionMotion=bookControl();
-function bookControl(){
- const button=document.createElement('button');
- button.className='under collection-motion';
- button.onclick=()=>toggleMotion(!paused);
- $('#title').after(button);
- return button;
-}
-const portraits=new Set();
-const nearby=new IntersectionObserver(entries=>{
- for(const {target:v,isIntersecting} of entries){
-  if(!isIntersecting&&!visible.has(v)&&v.hasAttribute('src')){
-   v.pause();
-   v.classList.remove('ready');
-   v.removeAttribute('src');
-   v.load();
-  }
- }
-},{rootMargin:'120% 0px'});
-const viewport=new IntersectionObserver(entries=>{
- for(const e of entries)if(portraits.has(e.target)){
-  if(e.isIntersecting)visible.add(e.target);else visible.delete(e.target);
- }
- syncMotion();
-});
-function bindPortraits(){
- for(const v of portraits)if(!v.isConnected){
-  nearby.unobserve(v);viewport.unobserve(v);visible.delete(v);portraits.delete(v);
-  v.pause();v.removeAttribute('src');v.load();
- }
- for(const v of document.querySelectorAll('video.portrait'))if(!portraits.has(v)){
-  portraits.add(v);v.muted=true;
-  v.onplaying=()=>v.classList.add('ready');
-  v.onerror=()=>v.classList.remove('ready');
-  nearby.observe(v);viewport.observe(v);
- }
- syncMotion();
-}
 function syncMotion(){
- const control=$('#image .motion');
- if(control){
-  control.innerText=paused?'▶':'Ⅱ';
-  control.setAttribute('aria-label',paused?'Play motion':'Pause motion');
- }
- collectionMotion.textContent=paused?'Play motion':'Pause motion';
- for(const v of portraits){
-  if(paused||document.hidden||!visible.has(v)||dialog.open!==dialog.contains(v)){v.pause();continue}
-  if(!v.hasAttribute('src'))v.src=v.dataset.src;
-  if(v.paused)v.play().catch(()=>{});
- }
  pauseMotion.textContent=paused?'▶':'Ⅱ';
  pauseMotion.setAttribute('aria-label',paused?'Play motion':'Pause motion');
  for(const panel of panels){
@@ -282,9 +226,3 @@ toggleMotion(paused);
 reduce.addEventListener('change',()=>toggleMotion(reduce.matches));
 document.addEventListener('visibilitychange',syncMotion);
 new MutationObserver(syncMotion).observe(dialog,{attributes:true,attributeFilter:['open']});
-
-const refresh=new MutationObserver(changes=>{
- if(changes.some(e=>[...e.addedNodes,...e.removedNodes].some(n=>n.nodeType===1&&(n.matches('.portrait')||n.querySelector('.portrait')))))bindPortraits();
-});
-for(const r of [$('#grid'),dialog])refresh.observe(r,{childList:true,subtree:true});
-bindPortraits();
