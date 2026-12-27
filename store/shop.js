@@ -36,10 +36,29 @@ function photo(p,t){
 }
 function collection(filter){
  const list=items.flatMap((p,i)=>(filter==='all'?(i%2?[...types].reverse():types):[filter]).map((t,j)=>({p,t,j}))).sort((a,b)=>a.j-b.j);
- $('#grid').innerHTML=list.map(({p,t})=>'<button class="product" data-id="'+p.id+'" data-type="'+t+'">'+photo(p,t)+'<span class="row"><strong class="name">'+p.title+'</strong>'+icon('plus')+'</span><span class="meta">'+kind(t)+'</span></button>').join('');
+ $('#grid').innerHTML=list.map(({p,t})=>'<button class="product" data-id="'+p.id+'" data-type="'+t+'">'+portrait(p,t)+'<span class="row"><strong class="name">'+p.title+'</strong>'+icon('plus')+'</span><span class="meta">'+kind(t)+'</span></button>').join('');
  document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===filter));
  $('#announce').textContent=list.length+' garments';
 }
+// Layout in 210 × 315 portrait units. Centre at top of artwork, width,
+// baseline angle, horizontal fall per 100 vertical units, bow, taper, ink.
+const shots={
+ dirty:{tee:['A2',121,108,58,-12,19,1.2,1.02,211],hoodie:['B1']},
+ instrumentalist:{tee:['J2',109,144,86,-2,-2,1.1,1,211],hoodie:['B0',115,135,81,-7,14,1.1,1.02,204]},
+ bars:{tee:['C0',101,143,64,-3,-4,1,1.02,202],hoodie:['F0',85,146,53,-3,-11,1.25,1.02,191]},
+ beats:{tee:['J1',94,136,59,1,-4,0.75,1,203],hoodie:['D1',99,132,63,-2,-3,0.8,1.01,204]},
+ rhymes:{tee:['C2',102,156,81,-2,-4,1,1.01,190],hoodie:['I3',106,166,85,-2,1,1.4,0.99,211]},
+ samplist:{tee:['E3',107,121,73,-4,9,1.3,1,205],hoodie:['K3',105,150,58,-1,-1,1,1,193]},
+ sweet:{tee:['E2',108,115,48,-2,3,0.7,0.98,206],hoodie:['I1',102,158,57,3,-4,1.2,0.98,198]},
+ mean:{tee:['J3',94,162,53,-1,-5,0.65,1,208],hoodie:['F2',97,143,56,-3,1,0.9,1,203]},
+ samples:{tee:['A1',122,111,68,-10,19,1,1.02,208],hoodie:['K1',101,134,61,-5,1,1.25,1.03,197]}
+};
+function portrait(p,t){
+ const [f,x]=shots[p.id][t];
+ const art=x?'<img class="ink" alt="" src="'+asset('ink-'+f)+'">':'';
+ return '<span class="shot"><img alt="" src="'+asset(x?'look-'+f:f)+'">'+art+'</span>';
+}
+
 collection('all');
 document.addEventListener('click',e=>{
  const target=e.target.closest('[data-filter],[data-id],[data-info]');
@@ -57,8 +76,9 @@ let current=0;
 function display(i){
  current=(i+looks.length)%looks.length;
  const {p,t,src,alt}=looks[current];
- $('.scene').src=asset(src);
- $('.scene').alt=alt;
+ const scene=$('.scene');
+ if(scene.tagName==='VIDEO'){clip(scene,src);scene.setAttribute('aria-label',alt);syncMotion()}
+ else{scene.src=asset(src);scene.alt=alt}
  $('.hero').dataset.look=src;
  $('#featured').innerHTML='<span class="crop"><img src="'+asset(src)+'" alt=""></span><span class="row">'+p.title+icon('arrow')+'</span><span>'+kind(t)+'</span>';
  $('#featured').onclick=()=>product(p,t);
@@ -84,6 +104,7 @@ function product(p,type,chosen='',qty=1){
  function gallery(){
   const look=studio.find(l=>l.p===p&&l.t===type);
   const views={'Front':photo(p,type),'Print':'<img class="detail" alt="Print artwork" src="'+asset(p.id+(type==='hoodie'&&p.id==='instrumentalist'?'-h':''))+'">'};
+  views['Campaign']=portrait(p,type);
   if(look)views['On model']='<img class="model" alt="'+look.alt+'" src="'+asset(look.src)+'">';
   if(p===items[0]&&type==='hoodie')for(const frame of looks)views[frame.src]='<img class="model" alt="'+frame.alt+'" src="'+asset(frame.src)+'">';
   $('#views').innerHTML='';
@@ -95,7 +116,7 @@ function product(p,type,chosen='',qty=1){
     for(const el of $('#views').children)el.setAttribute('aria-pressed',el===btn);
    };
    $('#views').append(btn);
-   if(label===(views.B1?looks[current].src:look?'On model':'Front'))btn.click();
+   if(label===(views.B1?looks[current].src:'Campaign'))btn.click();
   }
  }
  gallery();
@@ -149,3 +170,55 @@ function review(){
  $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(draft.value);$('.notice').textContent='Copied. Paste into your email app.'}catch{draft.select();$('.notice').textContent='Message selected. Use Copy on your device.'}};
  $('#edit').onclick=viewBag;
 }
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const pauseMotion=document.createElement('button');
+pauseMotion.className='motion';
+const hero=$('.hero');
+hero.append(pauseMotion);
+const panels=[hero,...document.querySelectorAll('#looks button')];
+const visible=new Set();
+let paused=reduce.matches || !!navigator.connection?.saveData;
+function syncMotion(){
+ pauseMotion.textContent=paused?'▶':'Ⅱ';
+ pauseMotion.setAttribute('aria-label',paused?'Play motion':'Pause motion');
+ for(const panel of panels){
+  const v=panel.querySelector('video');
+  if(paused || !visible.has(panel)||document.hidden||dialog.open){v.pause();continue}
+  if(!v.getAttribute('src'))v.src=v.dataset.src;
+  v.play().catch(()=>{});
+ }
+}
+function clip(v,src){
+ v.pause();v.removeAttribute('src');v.poster=asset(src);
+ v.dataset.src='store/assets/'+src+'.mp4';
+ v.load();
+}
+const watch=new IntersectionObserver(entries=>{
+ for(const e of entries)e.isIntersecting?visible.add(e.target):visible.delete(e.target);
+ syncMotion()
+},{threshold:.05});
+panels.forEach((panel,i)=>{
+ const v=document.createElement('video');
+ v.playsInline=true;v.loop=true;v.muted=true;v.preload='none';
+ v.setAttribute('aria-hidden','true');
+ const img=panel.querySelector('img');
+ v.className=i?'reel':'scene';
+ img.replaceWith(v);
+ if(i){panel.setAttribute('aria-label',looks[i-1].alt);clip(v,looks[i-1].src)}
+ else{v.setAttribute('aria-label',img.alt);v.removeAttribute('aria-hidden');clip(v,hero.dataset.look)}
+ watch.observe(panel);
+});
+const bookMotion=pauseMotion.cloneNode();
+bookMotion.className='under';
+$('#lookbook .toolbar').append(bookMotion);
+function toggleMotion(value){
+ paused=value;
+ bookMotion.textContent=paused?'Play motion':'Pause motion';
+ syncMotion();
+}
+pauseMotion.onclick=bookMotion.onclick=()=>toggleMotion(!paused);
+toggleMotion(paused);
+reduce.addEventListener('change',()=>toggleMotion(reduce.matches));
+document.addEventListener('visibilitychange',syncMotion);
+new MutationObserver(syncMotion).observe(dialog,{attributes:true,attributeFilter:['open']});
