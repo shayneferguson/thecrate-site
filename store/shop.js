@@ -20,6 +20,7 @@ const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
 const escapeText=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const dialog=$('dialog'),panel=$('#panel');
 function show(title,body){
+ dialog.classList.remove('piece');
  $('#panelTitle').textContent=title;
  panel.innerHTML=body;
  if(!dialog.open)dialog.showModal();
@@ -47,7 +48,26 @@ document.addEventListener('click',e=>{
  else if(target.dataset.id)product(find(target.dataset.id),target.dataset.type);
  else info();
 });
-$('#featured').onclick=()=>product(items[0],'tee');
+const looks=[
+ {p:items[0],t:'hoodie',src:'fit',alt:'Dirty drums. hoodie with army green cargos, grey beanie and black skate shoes'},
+ {p:items[1],t:'hoodie',src:'second',alt:'Instrumentalist. hoodie with olive fatigue pants'}
+];
+let current=0;
+function display(i){
+ current=(i+looks.length)%looks.length;
+ const {p,t,src,alt}=looks[current];
+ $('.scene').src=asset(src);
+ $('.scene').alt=alt;
+ $('.hero').dataset.look=src;
+ $('#featured').innerHTML='<span class="crop"><img src="'+asset(src)+'" alt=""></span><span class="row">'+p.title+icon('arrow')+'</span><span>'+kind(t)+'</span>';
+ $('#featured').onclick=()=>product(p,t);
+ $('#index').textContent='0'+(current+1)+'  /  02';
+}
+display(0);
+$('#prev').onclick=()=>display(current-1);
+$('#next').onclick=()=>display(current+1);
+$('#looks').innerHTML=looks.map(({p,t,src,alt},i)=>'<button data-id="'+p.id+'" data-type="'+t+'"><img loading="lazy" src="'+asset(src)+'" alt="'+alt+'"><span class="row">0'+(i+1)+' &nbsp; / &nbsp; '+p.title+' '+kind(t)+icon('arrow')+'</span></button>').join('');
+dialog.addEventListener('click',e=>{if(e.target.closest('a[href="#lookbook"]'))dialog.close()});
 $('#menu').onclick=()=>show('The Crate.', '<div class="menu">'+$('nav').innerHTML+'</div>');
 function info(){
  show('How to order','<h3>Choose your piece.</h3><p>Choose a design, garment and preferred size. You can request a different size using Other.</p><h3>Send your request.</h3><p>Review your bag, then open the email draft and press Send in your email app. You can also copy the request into a new email.</p><h3>Confirm before paying.</h3><p>Rhythm Research will reply with availability, pricing and delivery options. Sending a request doesn’t place a paid order.</p><a class="address" href="mailto:'+email+'">'+email+'</a><a class="cta" href="#collection" data-filter="all">Shop the collection '+icon('arrow')+'</a>');
@@ -55,21 +75,32 @@ function info(){
 const step=n=>'<div class="step"><button type="button" aria-label="Decrease quantity" data-delta="-1">−</button><output>'+n+'</output><button type="button" aria-label="Increase quantity" data-delta="1">+</button></div>';
 function product(p,type,chosen='',qty=1){
  const other=chosen&&!sizes.includes(chosen);
- show(p.title,'<button type="button" id="zoom" aria-label="View print detail" aria-pressed="false">'+photo(p,type)+'<span>View print</span></button><p>We’ll confirm price, availability and delivery by email before payment.</p><form><strong>Garment</strong><div class="sizes">'+types.map(t=>'<button type="button" aria-pressed="'+(t===type)+'" data-style="'+t+'">'+kind(t)+'</button>').join('')+'</div><strong>Preferred size</strong><div class="sizes">'+[...sizes,'Other'].map(s=>'<button type="button" data-size="'+s+'" aria-pressed="'+(chosen===s||Boolean(other&&s==='Other'))+'">'+s+'</button>').join('')+'</div><input id="custom" placeholder="Enter preferred size" aria-label="Other preferred size" maxlength="24" '+(other?'':'hidden')+'><div class="row" style="margin-top:18px"><strong>Quantity</strong>'+step(qty)+'</div><div class="notice" role="alert"></div><button class="cta">Add to bag '+icon('plus')+'</button></form>');
+ show(p.title,'<div class="gallery"><div id="image"></div><div id="views"></div></div><div class="details"><p>We’ll confirm price, availability and delivery by email before payment.</p><form><strong>Garment</strong><div class="sizes">'+types.map(t=>'<button type="button" aria-pressed="'+(t===type)+'" data-style="'+t+'">'+kind(t)+'</button>').join('')+'</div><strong>Preferred size</strong><div class="sizes">'+[...sizes,'Other'].map(s=>'<button type="button" data-size="'+s+'" aria-pressed="'+(chosen===s||Boolean(other&&s==='Other'))+'">'+s+'</button>').join('')+'</div><input id="custom" placeholder="Enter preferred size" aria-label="Other preferred size" maxlength="24" '+(other?'':'hidden')+'><div class="row" style="margin-top:18px"><strong>Quantity</strong>'+step(qty)+'</div><div class="notice" role="alert"></div><button class="cta">Add to bag '+icon('plus')+'</button></form></div>');
+ dialog.classList.add('piece');
  const input=$('#custom');
  input.value=other?chosen:'';
  const size=()=>input.hidden?chosen:input.value.trim();
- const zoom=$('#zoom');
- function renderZoom(detail){
-  zoom.setAttribute('aria-pressed',detail);
-  zoom.setAttribute('aria-label',detail?'View garment':'View print detail');
-  zoom.innerHTML=(detail?'<img class="detail" src="'+asset(p.id+(type==='hoodie'&&p.id==='instrumentalist'?'-h':''))+'" alt="">':photo(p,type))+'<span>'+(detail?'View garment':'View print')+'</span>';
+ function gallery(){
+  const look=looks.find(l=>l.p===p&&l.t===type);
+  const views={'Front':photo(p,type),'Print':'<img class="detail" alt="Print artwork" src="'+asset(p.id+(type==='hoodie'&&p.id==='instrumentalist'?'-h':''))+'">'};
+  if(look)views['On model']='<img class="model" alt="'+look.alt+'" src="'+asset(look.src)+'">';
+  $('#views').innerHTML='';
+  for(const label in views){
+   const btn=document.createElement('button');
+   btn.textContent=label;
+   btn.onclick=()=>{
+    $('#image').innerHTML=views[label];
+    for(const el of $('#views').children)el.setAttribute('aria-pressed',el===btn);
+   };
+   $('#views').append(btn);
+   if(label===(look?'On model':'Front'))btn.click();
+  }
  }
- zoom.onclick=()=>renderZoom(zoom.getAttribute('aria-pressed')!=='true');
+ gallery();
  panel.querySelectorAll('[data-style]').forEach(b=>b.onclick=()=>{
   type=b.dataset.style;
   panel.querySelectorAll('[data-style]').forEach(el=>el.setAttribute('aria-pressed',el===b));
-  renderZoom(false);
+  gallery();
  });
  panel.querySelectorAll('[data-size]').forEach(b=>b.onclick=()=>{
   chosen=b.dataset.size;input.hidden=chosen!=='Other';

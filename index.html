@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080a09">
+<meta name="theme-color" content="#e9e5e0">
 <meta name="description" content="The Crate. Independent T-shirts and hoodies by Rhythm Research. Choose your design and request an order by email.">
 <title>The Crate. — Rhythm Research</title>
-<link rel="stylesheet" href="store/shop.css">
-<script defer src="store/shop.js"></script>
+<link rel="stylesheet" href="store/shop.css?v=2-1227">
+<script defer src="store/shop.js?v=2-1227"></script>
 </head>
 <body id="top">
 <a class="skip" href="#collection">Skip to collection</a>
@@ -18,17 +18,18 @@
 </svg>
 <header>
 <a class="mark" href="#top" aria-label="Rhythm Research home">RHYTHM<br>RESEARCH</a>
-<nav aria-label="Store"><a href="#collection" data-filter="all">Shop all</a><a href="#collection" data-filter="tee">T-shirts</a><a href="#collection" data-filter="hoodie">Hoodies</a><button data-info>How to order</button></nav>
+<nav aria-label="Store"><a href="#collection" data-filter="all">Shop</a><a href="#lookbook">Lookbook</a><button data-info>How to order</button></nav>
 <button id="bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l1 14H3L4 7Zm5 2V6a3 3 0 0 1 6 0v3"/></svg>Bag <span id="count">(0)</span></button>
 <button id="menu" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
 </header>
 <main>
 <section class="hero" aria-labelledby="headline">
-<img class="scene" src="store/assets/shop.webp" width="1902" height="827" alt="Crate digging in a record shop wearing the Dirty drums. T-shirt" fetchpriority="high">
-<div class="copy"><h1 id="headline">The Crate<span>.</span></h1>
-<p>Streetwear for beatmakers, DJs and MCs.</p>
-<a class="cta" href="#collection" data-filter="all">Shop the collection <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
-<button id="featured">Shop Dirty drums. <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+<img class="scene" src="store/assets/fit.webp" alt="Dirty drums. hoodie with army green cargos and black skate shoes" fetchpriority="high">
+<div class="copy"><h1 id="headline">The<br>Crate.</h1>
+<a class="cta" href="#collection" data-filter="all">Shop collection <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<button id="featured"></button>
+<div class="controls"><button id="prev" aria-label="Previous look"><svg><use href="#arrow"/></svg></button><span id="index" aria-live="polite"></span><button id="next" aria-label="Next look"><svg><use href="#arrow"/></svg></button></div>
+<div class="edition">Rhythm Research &nbsp; / &nbsp; Collection 01</div>
 </section>
 <section id="collection" aria-labelledby="title">
 <div class="toolbar"><h2 id="title">Collection<span>.</span></h2>
@@ -36,6 +37,7 @@
 <div id="grid"></div>
 <noscript>Please enable JavaScript to browse, or email rhythmresearch028@gmail.com for orders.</noscript>
 </section>
+<section id="lookbook"><div class="toolbar"><h2>Lookbook.</h2><a href="#collection">Shop collection ↑</a></div><div id="looks"></div></section>
 </main>
 <footer><a class="mark" href="#top">RHYTHM<br>RESEARCH</a><a href="mailto:rhythmresearch028@gmail.com">rhythmresearch028@gmail.com</a><button data-info>How to order</button><a href="#top">Back to top ↑</a></footer>
 <dialog aria-labelledby="panelTitle"><div class="bar"><h2 id="panelTitle"></h2><button id="dismiss" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button></div><div id="panel"></div></dialog>
