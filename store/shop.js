@@ -45,13 +45,14 @@ document.addEventListener('click',e=>{
  const target=e.target.closest('[data-filter],[data-id],[data-info]');
  if(!target)return;
  if(target.dataset.filter){if(dialog.open)dialog.close();collection(target.dataset.filter)}
- else if(target.dataset.id)product(find(target.dataset.id),target.dataset.type);
+ else if(target.dataset.id){if(target.closest('#looks'))display([...$('#looks').children].indexOf(target));product(find(target.dataset.id),target.dataset.type)}
  else info();
 });
-const looks=[
+const studio=[
  {p:items[0],t:'hoodie',src:'fit',alt:'Dirty drums. hoodie with army green cargos, grey beanie and black skate shoes'},
  {p:items[1],t:'hoodie',src:'second',alt:'Instrumentalist. hoodie with olive fatigue pants'}
 ];
+const looks=['B1','B4'].map((src,i)=>({p:items[0],t:'hoodie',src,alt:['Dirty drums. hoodie seen from inside the record bin','Window light across the Dirty drums. hoodie while digging for vinyl'][i]}));
 let current=0;
 function display(i){
  current=(i+looks.length)%looks.length;
@@ -81,19 +82,20 @@ function product(p,type,chosen='',qty=1){
  input.value=other?chosen:'';
  const size=()=>input.hidden?chosen:input.value.trim();
  function gallery(){
-  const look=looks.find(l=>l.p===p&&l.t===type);
+  const look=studio.find(l=>l.p===p&&l.t===type);
   const views={'Front':photo(p,type),'Print':'<img class="detail" alt="Print artwork" src="'+asset(p.id+(type==='hoodie'&&p.id==='instrumentalist'?'-h':''))+'">'};
   if(look)views['On model']='<img class="model" alt="'+look.alt+'" src="'+asset(look.src)+'">';
+  if(p===items[0]&&type==='hoodie')for(const frame of looks)views[frame.src]='<img class="model" alt="'+frame.alt+'" src="'+asset(frame.src)+'">';
   $('#views').innerHTML='';
   for(const label in views){
    const btn=document.createElement('button');
-   btn.textContent=label;
+   btn.textContent=({B1:'01',B4:'02'})[label]||label;
    btn.onclick=()=>{
     $('#image').innerHTML=views[label];
     for(const el of $('#views').children)el.setAttribute('aria-pressed',el===btn);
    };
    $('#views').append(btn);
-   if(label===(look?'On model':'Front'))btn.click();
+   if(label===(views.B1?looks[current].src:look?'On model':'Front'))btn.click();
   }
  }
  gallery();

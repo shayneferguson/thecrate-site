@@ -129,3 +129,26 @@ h1{font-size:13.3vw}
 
 .hero[data-look=fit],header:has(+ main [data-look=fit]),#image:has(.model[alt*="cargos"]){background:#e2d5cf}
 @media(max-width:740px){[data-look=fit] .scene{left:70%;max-height:133vw}}
+header,.hero{background:#f3f2ed}
+.hero .scene{mask-image:none;transform:none;top:0;left:auto;right:0;width:54%;height:100%;max-height:none;object-fit:cover;object-position:50% 20%}
+.crop{display:none}
+#featured{left:7vw;right:auto;bottom:4%;transform:none;top:auto;width:165px}
+.edition{display:none}
+.controls{right:55.5%;bottom:4%}
+#views{gap:clamp(10px,3vw,24px)}
+#views button{min-width:32px}
+#image:has(img.model){background:#eeeDE8}
+@media(max-width:950px){#featured{left:4.5vw}.controls{gap:0;right:55%}}
+@media(max-width:740px){
+.hero{height:clamp(490px,100svh - var(--bar),163vw)}
+.hero .scene{width:100%;object-position:50% 29%}
+.hero:after{content:'';position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.83));pointer-events:none}
+.copy,#featured,.controls{z-index:1;color:white}
+.copy{top:auto;bottom:15%}
+h1{font-size:16vw;line-height:.95}
+h1 br{display:none}h1::first-letter{letter-spacing:-.07em}
+.copy .cta{margin-top:14px;background:white;color:#111;padding:0 15px;gap:15px}
+.copy .cta svg{display:block}
+#featured{left:var(--pad);bottom:2%;width:146px}
+.controls{right:3vw;bottom:2%}
+}
