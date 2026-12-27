@@ -1,6 +1,6 @@
 'use strict';
 const $=s=>document.querySelector(s);
-const asset=name=>'store/assets/'+name+'.webp';
+const asset=name=>'store/assets/'+name+'.webp'+(name.startsWith('ink-')?'?v=motion1':'');
 const email='rhythmresearch028@gmail.com';
 const items=[
  ['dirty','Dirty drums.',10.5],['instrumentalist','Instrumentalist.',13.5],['bars','Bars.',9.5],
@@ -43,28 +43,29 @@ function collection(filter){
 // Layout in 210 × 315 portrait units. Centre at top of artwork, width,
 // baseline angle, horizontal fall per 100 vertical units, bow, taper, ink.
 const shots={
- dirty:{tee:['A2',121,108,58,-12,19,1.2,1.02,211],hoodie:['B1']},
- instrumentalist:{tee:['J2',109,144,86,-2,-2,1.1,1,211],hoodie:['B0',115,135,81,-7,14,1.1,1.02,204]},
- bars:{tee:['C0',101,143,64,-3,-4,1,1.02,202],hoodie:['F0',85,146,53,-3,-11,1.25,1.02,191]},
- beats:{tee:['J1',94,136,59,1,-4,0.75,1,203],hoodie:['D1',99,132,63,-2,-3,0.8,1.01,204]},
- rhymes:{tee:['C2',102,156,81,-2,-4,1,1.01,190],hoodie:['I3',106,166,85,-2,1,1.4,0.99,211]},
- samplist:{tee:['E3',107,121,73,-4,9,1.3,1,205],hoodie:['K3',105,150,58,-1,-1,1,1,193]},
- sweet:{tee:['E2',108,115,48,-2,3,0.7,0.98,206],hoodie:['I1',102,158,57,3,-4,1.2,0.98,198]},
- mean:{tee:['J3',94,162,53,-1,-5,0.65,1,208],hoodie:['F2',97,143,56,-3,1,0.9,1,203]},
- samples:{tee:['A1',122,111,68,-10,19,1,1.02,208],hoodie:['K1',101,134,61,-5,1,1.25,1.03,197]}
+ dirty:{tee:['A2',122,110,56,-14,24,1.65,1.04,201,-0.44,0.59],hoodie:['B1']},
+ instrumentalist:{tee:['J2',108,143,84,1,-2,-1.65,1,202,-0.06,0.78],hoodie:['B0',113,134,77,-10,20,-1.1,1.04,196,-0.4,0.72]},
+ bars:{tee:['C0',97,141,58,-5,-5,1.5,1.03,194,-0.48,0.64],hoodie:['F0',84,143,51,-6,-11,-1.15,1.02,188,-0.55,0.56]},
+ beats:{tee:['J1',96,135,57,3,-5,-0.8,1,198,0.02,0.58],hoodie:['D1',100,129,62,-5,-2,1.3,1.01,198,-0.22,0.55]},
+ rhymes:{tee:['C2',98,151,77,-4,-4,1.5,1.02,192,-0.32,0.71],hoodie:['I3',105,166,83,-1,0,2.45,1,207,0.06,0.71]},
+ samplist:{tee:['E3',106,119,70,-6,10,1.65,1.02,199,-0.31,0.68],hoodie:['K3',104,149,57,0,-2,-1,1,186,-0.21,0.63]},
+ sweet:{tee:['E2',105,113,46,-3,2,1.1,1,197,-0.23,0.49],hoodie:['I1',101,156,54,5,-8,1.6,1,195,0.16,0.45]},
+ mean:{tee:['J3',94,159,50,3,-5,-0.85,1,202,0.06,0.47],hoodie:['F2',95,140,53,-4,1,-0.9,1.02,191,-0.34,0.49]},
+ samples:{tee:['A1',123,112,65,-14,23,2,1.02,201,-0.45,0.66],hoodie:['K1',102,133,58,-4,0,-1.25,1.03,195,0.33,0.65]}
 };
 function portrait(p,t){
  const [f,x]=shots[p.id][t];
  const art=x?'<img class="ink" alt="" src="'+asset('ink-'+f)+'">':'';
- return '<span class="shot"><img alt="" src="'+asset(x?'look-'+f:f)+'">'+art+'</span>';
+ return '<span class="shot"><img alt="" src="'+asset(x?'look-'+f:f)+'">'+art+'<video class="portrait" muted playsinline loop preload="none" aria-hidden="true" data-src="store/assets/'+(f==='B1'?'quiet-B1':f)+'.mp4"></video></span>';
 }
+
 
 collection('all');
 document.addEventListener('click',e=>{
  const target=e.target.closest('[data-filter],[data-id],[data-info]');
  if(!target)return;
  if(target.dataset.filter){if(dialog.open)dialog.close();collection(target.dataset.filter)}
- else if(target.dataset.id){if(target.closest('#looks'))display([...$('#looks').children].indexOf(target));product(find(target.dataset.id),target.dataset.type)}
+ else if(target.dataset.id){if(target.closest('#looks'))display([...$('#looks').children].indexOf(target));product(find(target.dataset.id),target.dataset.type,!!target.closest('#looks'))}
  else info();
 });
 const studio=[
@@ -81,7 +82,7 @@ function display(i){
  else{scene.src=asset(src);scene.alt=alt}
  $('.hero').dataset.look=src;
  $('#featured').innerHTML='<span class="crop"><img src="'+asset(src)+'" alt=""></span><span class="row">'+p.title+icon('arrow')+'</span><span>'+kind(t)+'</span>';
- $('#featured').onclick=()=>product(p,t);
+ $('#featured').onclick=()=>product(p,t,true);
  $('#index').textContent='0'+(current+1)+'  /  02';
 }
 display(0);
@@ -94,7 +95,7 @@ function info(){
  show('How to order','<h3>Choose your piece.</h3><p>Choose a design, garment and preferred size. You can request a different size using Other.</p><h3>Send your request.</h3><p>Review your bag, then open the email draft and press Send in your email app. You can also copy the request into a new email.</p><h3>Confirm before paying.</h3><p>Rhythm Research will reply with availability, pricing and delivery options. Sending a request doesn’t place a paid order.</p><a class="address" href="mailto:'+email+'">'+email+'</a><a class="cta" href="#collection" data-filter="all">Shop the collection '+icon('arrow')+'</a>');
 }
 const step=n=>'<div class="step"><button type="button" aria-label="Decrease quantity" data-delta="-1">−</button><output>'+n+'</output><button type="button" aria-label="Increase quantity" data-delta="1">+</button></div>';
-function product(p,type,chosen='',qty=1){
+function product(p,type,fromLook=false,chosen='',qty=1){
  const other=chosen&&!sizes.includes(chosen);
  show(p.title,'<div class="gallery"><div id="image"></div><div id="views"></div></div><div class="details"><p>We’ll confirm price, availability and delivery by email before payment.</p><form><strong>Garment</strong><div class="sizes">'+types.map(t=>'<button type="button" aria-pressed="'+(t===type)+'" data-style="'+t+'">'+kind(t)+'</button>').join('')+'</div><strong>Preferred size</strong><div class="sizes">'+[...sizes,'Other'].map(s=>'<button type="button" data-size="'+s+'" aria-pressed="'+(chosen===s||Boolean(other&&s==='Other'))+'">'+s+'</button>').join('')+'</div><input id="custom" placeholder="Enter preferred size" aria-label="Other preferred size" maxlength="24" '+(other?'':'hidden')+'><div class="row" style="margin-top:18px"><strong>Quantity</strong>'+step(qty)+'</div><div class="notice" role="alert"></div><button class="cta">Add to bag '+icon('plus')+'</button></form></div>');
  dialog.classList.add('piece');
@@ -106,17 +107,27 @@ function product(p,type,chosen='',qty=1){
   const views={'Front':photo(p,type),'Print':'<img class="detail" alt="Print artwork" src="'+asset(p.id+(type==='hoodie'&&p.id==='instrumentalist'?'-h':''))+'">'};
   views['Campaign']=portrait(p,type);
   if(look)views['On model']='<img class="model" alt="'+look.alt+'" src="'+asset(look.src)+'">';
-  if(p===items[0]&&type==='hoodie')for(const frame of looks)views[frame.src]='<img class="model" alt="'+frame.alt+'" src="'+asset(frame.src)+'">';
+  if(p===items[0]&&type==='hoodie'){
+   views.B1=views.Campaign;
+   delete views.Campaign;
+   views.B4=views.B1.replace('quiet-B1.', 'B4.').replace('B1.', 'B4.');
+  }
   $('#views').innerHTML='';
   for(const label in views){
    const btn=document.createElement('button');
    btn.textContent=({B1:'01',B4:'02'})[label]||label;
    btn.onclick=()=>{
     $('#image').innerHTML=views[label];
+    if($('#image video')){
+     const control=document.createElement('button');
+     control.className='motion';
+     control.onclick=()=>toggleMotion(!paused);
+     $('#image').append(control);
+    }
     for(const el of $('#views').children)el.setAttribute('aria-pressed',el===btn);
    };
    $('#views').append(btn);
-   if(label===(views.B1?looks[current].src:'Campaign'))btn.click();
+   if(label===(views.B1?looks[fromLook?current:0].src:'Campaign'))btn.click();
   }
  }
  gallery();
@@ -179,7 +190,56 @@ hero.append(pauseMotion);
 const panels=[hero,...document.querySelectorAll('#looks button')];
 const visible=new Set();
 let paused=reduce.matches || !!navigator.connection?.saveData;
+const collectionMotion=bookControl();
+function bookControl(){
+ const button=document.createElement('button');
+ button.className='under collection-motion';
+ button.onclick=()=>toggleMotion(!paused);
+ $('#title').after(button);
+ return button;
+}
+const portraits=new Set();
+const nearby=new IntersectionObserver(entries=>{
+ for(const {target:v,isIntersecting} of entries){
+  if(!isIntersecting&&!visible.has(v)&&v.hasAttribute('src')){
+   v.pause();
+   v.classList.remove('ready');
+   v.removeAttribute('src');
+   v.load();
+  }
+ }
+},{rootMargin:'120% 0px'});
+const viewport=new IntersectionObserver(entries=>{
+ for(const e of entries)if(portraits.has(e.target)){
+  if(e.isIntersecting)visible.add(e.target);else visible.delete(e.target);
+ }
+ syncMotion();
+});
+function bindPortraits(){
+ for(const v of portraits)if(!v.isConnected){
+  nearby.unobserve(v);viewport.unobserve(v);visible.delete(v);portraits.delete(v);
+  v.pause();v.removeAttribute('src');v.load();
+ }
+ for(const v of document.querySelectorAll('video.portrait'))if(!portraits.has(v)){
+  portraits.add(v);v.muted=true;
+  v.onplaying=()=>v.classList.add('ready');
+  v.onerror=()=>v.classList.remove('ready');
+  nearby.observe(v);viewport.observe(v);
+ }
+ syncMotion();
+}
 function syncMotion(){
+ const control=$('#image .motion');
+ if(control){
+  control.innerText=paused?'▶':'Ⅱ';
+  control.setAttribute('aria-label',paused?'Play motion':'Pause motion');
+ }
+ collectionMotion.textContent=paused?'Play motion':'Pause motion';
+ for(const v of portraits){
+  if(paused||document.hidden||!visible.has(v)||dialog.open!==dialog.contains(v)){v.pause();continue}
+  if(!v.hasAttribute('src'))v.src=v.dataset.src;
+  if(v.paused)v.play().catch(()=>{});
+ }
  pauseMotion.textContent=paused?'▶':'Ⅱ';
  pauseMotion.setAttribute('aria-label',paused?'Play motion':'Pause motion');
  for(const panel of panels){
@@ -222,3 +282,9 @@ toggleMotion(paused);
 reduce.addEventListener('change',()=>toggleMotion(reduce.matches));
 document.addEventListener('visibilitychange',syncMotion);
 new MutationObserver(syncMotion).observe(dialog,{attributes:true,attributeFilter:['open']});
+
+const refresh=new MutationObserver(changes=>{
+ if(changes.some(e=>[...e.addedNodes,...e.removedNodes].some(n=>n.nodeType===1&&(n.matches('.portrait')||n.querySelector('.portrait')))))bindPortraits();
+});
+for(const r of [$('#grid'),dialog])refresh.observe(r,{childList:true,subtree:true});
+bindPortraits();
