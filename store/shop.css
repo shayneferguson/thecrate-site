@@ -162,3 +162,5 @@ h1 br{display:none}h1::first-letter{letter-spacing:-.07em}
 #views{gap:12px;flex-wrap:wrap}
 #views button{min-width:30px}
 @media(max-width:740px){#image .shot{height:39svh}#views{gap:8px;font-size:13px}}
+/* Keep the portrait and its print registered in the tighter studio crop. */
+.shot.studio-crop > img{transform-origin:55% 0;transform:scale(1.67)}

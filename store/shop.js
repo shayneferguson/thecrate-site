@@ -56,7 +56,7 @@ const shots={
 function portrait(p,t){
  const [f,x]=shots[p.id][t];
  const art=x?'<img class="ink" alt="" src="'+asset('ink-'+f)+'">':'';
- return '<span class="shot"><img alt="" src="'+asset(x?'look-'+f:f)+'">'+art+'</span>';
+ return '<span class="shot'+(f==='A1'||f==='A2'?' studio-crop':'')+'"><img alt="" src="'+asset(x?'look-'+f:f)+'">'+art+'</span>';
 }
 
 collection('all');
@@ -195,7 +195,7 @@ function syncMotion(){
 }
 function clip(v,src){
  v.pause();v.removeAttribute('src');v.poster=asset(src);
- v.dataset.src='store/assets/'+src+'.mp4';
+ v.dataset.src='store/assets/'+(v.classList.contains('scene')?'hero-':'')+src+'.mp4';
  v.load();
 }
 const watch=new IntersectionObserver(entries=>{
