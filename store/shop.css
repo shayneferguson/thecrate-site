@@ -225,3 +225,42 @@ h1 br{display:none}h1::first-letter{letter-spacing:-.07em}
 @media(max-width:360px){#switchView{font-size:13px;gap:3px}#featured{gap:3px}.controls{right:0}#featured svg{width:14px}}
 .photo .blank{filter:grayscale(1) brightness(1.11) contrast(1.09)} .photo .garment{background:#efede9}
 .photo .garment .print{top:var(--print-top)}
+
+/* Collection 01 */
+#lookbook{padding:0 0 5vw;background:var(--black)}
+#lookbook .toolbar{padding:clamp(22px,3.5vw,56px) var(--pad) 20px;margin:0;flex-direction:row;align-items:center}
+#lookbook .toolbar a{font-weight:500;letter-spacing:-.03em}
+#looks{display:grid;grid-template-columns:1fr;gap:clamp(28px,5vw,72px)}
+#looks .spread{display:grid;grid-template-columns:1.35fr 1fr 1fr;align-items:start;gap:1vw;padding:0 var(--pad)}
+#looks button{margin:0;display:block;text-align:left;width:100%;min-width:0;align-self:start}
+#looks .spread:nth-child(even) button:first-child{order:0}
+#looks .shot{aspect-ratio:4/5}
+#looks .shot img{height:100%;object-fit:cover;object-position:center 16%}
+#looks .credit{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;column-gap:10px;margin:12px 0 0;font-weight:500}
+#looks .number,#looks .style{font-size:14px;letter-spacing:-.02em;color:var(--muted);font-variant-numeric:tabular-nums}
+#looks .lookname{font-size:clamp(18px,1.5vw,28px);font-weight:600;line-height:1.07;letter-spacing:-.045em}
+#looks .style{grid-column:2}
+#looks svg{grid-column:3;grid-row:1;align-self:start;height:1.2em}
+#looks .spread:nth-child(even){grid-template-columns:1fr 1fr 1.35fr}
+#looks .spread:nth-child(even) button:first-child{grid-column:3;grid-row:1}
+#looks button:focus-visible{outline-offset:-3px}
+@media(hover:hover){#looks button:hover .lookname{text-decoration:underline;text-underline-offset:4px}}
+@media(max-width:900px){
+ #looks .spread,#looks .spread:nth-child(even){grid-template-columns:repeat(2,minmax(0,1fr));padding:0;gap:20px 4px}
+ #looks .spread button:first-child,#looks .spread:nth-child(even) button:first-child{grid-column:1/-1;grid-row:1}
+ #looks .shot{aspect-ratio:2/3}
+ #looks button:first-child .shot{aspect-ratio:4/5}
+ #looks .credit{margin:10px 3vw 0;gap:3px 6px;grid-template-columns:1fr auto}
+ #looks .number{grid-column:1;grid-row:2;font-size:12px}
+ #looks .lookname{grid-column:1;grid-row:1; font-size:clamp(16px,4.25vw,24px)}
+ #looks svg{grid-column:2;width:16px;height:16px}
+ #looks .style{grid-column:1;grid-row:2;font-size:13px;margin-left:24px}
+ #looks button:first-child .credit{margin:13px var(--pad) 0;grid-template-columns:auto 1fr auto;column-gap:12px}
+ #looks button:first-child .number{grid-row:1;font-size:14px}
+ #looks button:first-child .lookname{grid-column:2;font-size:clamp(22px,6vw,32px)}
+ #looks button:first-child .style{grid-column:2;margin:0;font-size:15px}
+ #looks button:first-child svg{grid-column:3;width:22px;height:22px}
+ #lookbook .toolbar h2{font-size:clamp(38px,11vw,60px)}
+ #lookbook{padding-bottom:42px}
+}
+@media(min-width:901px){#looks button:not(:first-child) .shot{aspect-ratio:2/3}}

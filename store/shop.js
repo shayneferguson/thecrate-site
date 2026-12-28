@@ -78,7 +78,7 @@ document.addEventListener('click',e=>{
  const target=e.target.closest('[data-filter],[data-id],[data-info]');
  if(!target)return;
  if(target.dataset.filter){if(dialog.open)dialog.close();collection(target.dataset.filter)}
- else if(target.dataset.id){if(target.closest('#looks'))display([...$('#looks').children].indexOf(target));product(find(target.dataset.id),target.dataset.type,!!target.closest('#looks'))}
+ else if(target.dataset.id){product(find(target.dataset.id),target.dataset.type,target.dataset.frame)}
  else info();
 });
 const studio=[
@@ -94,20 +94,31 @@ function display(i){
  scene.src=asset(src);scene.alt=alt;
  $('.hero').dataset.look=src;
  $('#featured').innerHTML='<span class="crop"><img src="'+asset(src)+'" alt=""></span><span class="row">'+p.title+icon('arrow')+'</span><span>'+kind(t)+'</span>';
- $('#featured').onclick=()=>product(p,t,true);
+ $('#featured').onclick=()=>product(p,t,src);
  $('#index').textContent='0'+(current+1)+'  /  02';
 }
 display(0);
 $('#prev').onclick=()=>display(current-1);
 $('#next').onclick=()=>display(current+1);
-$('#looks').innerHTML=looks.map(({p,t,src,alt},i)=>'<button data-id="'+p.id+'" data-type="'+t+'"><img width="896" height="1344" loading="lazy" src="'+asset(src)+'" alt="'+alt+'"><span class="row">0'+(i+1)+' &nbsp; / &nbsp; '+p.title+' '+kind(t)+icon('arrow')+'</span></button>').join('');
+// Each spread pairs a lead portrait with two companion photographs.
+const spreads=[
+ [['instrumentalist','hoodie'],['samplist','tee'],['samples','hoodie']],
+ [['dirty','hoodie','B4'],['beats','tee'],['bars','hoodie']],
+ [['sweet','tee'],['rhymes','tee'],['mean','hoodie']]
+];
+$('#looks').innerHTML=spreads.map((spread,i)=>'<div class="spread">'+spread.map(([id,t,frame='Campaign'],j)=>{
+ const p=find(id);
+ const image=frame==='B4'?'<span class="shot"><img loading="lazy" alt="" src="'+asset(frame)+'"></span>':portrait(p,t);
+ return '<button data-id="'+id+'" data-type="'+t+'" data-frame="'+frame+'">'+image+
+ '<span class="credit"><span class="number">0'+(3*i+j+1)+'</span><span class="lookname">'+p.title+'</span><span class="style">'+kind(t)+'</span>'+icon('arrow')+'</span></button>';
+}).join('')+'</div>').join('');
 dialog.addEventListener('click',e=>{if(e.target.closest('a[href="#lookbook"]'))dialog.close()});
 $('#menu').onclick=()=>show('The Crate.', '<div class="menu">'+$('nav').innerHTML+'</div>');
 function info(){
  show('How to order','<h3>Choose your piece.</h3><p>Choose a design, garment and preferred size. You can request a different size using Other.</p><h3>Send your request.</h3><p>Review your bag, then open the email draft and press Send in your email app. You can also copy the request into a new email.</p><h3>Confirm before paying.</h3><p>Rhythm Research will reply with availability, pricing and delivery options. Sending a request doesn’t place a paid order.</p><a class="address" href="mailto:'+email+'">'+email+'</a><a class="cta" href="#collection" data-filter="all">Shop the collection '+icon('arrow')+'</a>');
 }
 const step=n=>'<div class="step"><button type="button" aria-label="Decrease quantity" data-delta="-1">−</button><output>'+n+'</output><button type="button" aria-label="Increase quantity" data-delta="1">+</button></div>';
-function product(p,type,fromLook=false,chosen='',qty=1){
+function product(p,type,frame='',chosen='',qty=1){
  const other=chosen&&!sizes.includes(chosen);
  show(p.title,'<div class="gallery"><div id="image"></div><div id="views"></div></div><div class="details"><p>We’ll email pricing and delivery options before payment.</p><form><strong>Garment</strong><div class="sizes">'+types.map(t=>'<button type="button" aria-pressed="'+(t===type)+'" data-style="'+t+'">'+kind(t)+'</button>').join('')+'</div><strong>Preferred size</strong><div class="sizes">'+[...sizes,'Other'].map(s=>'<button type="button" data-size="'+s+'" aria-pressed="'+(chosen===s||Boolean(other&&s==='Other'))+'">'+s+'</button>').join('')+'</div><input id="custom" placeholder="Enter preferred size" aria-label="Other preferred size" maxlength="24" '+(other?'':'hidden')+'><div class="row" style="margin-top:18px"><strong>Quantity</strong>'+step(qty)+'</div><div class="notice" role="alert"></div><button class="cta">Add to bag '+icon('plus')+'</button></form></div>');
  dialog.classList.add('piece');
@@ -133,7 +144,7 @@ function product(p,type,fromLook=false,chosen='',qty=1){
     for(const el of $('#views').children)el.setAttribute('aria-pressed',el===btn);
    };
    $('#views').append(btn);
-   if(label===(fromLook&&views.B1?looks[current].src:'Front'))btn.click();
+   if(label===(views[frame]?frame:'Front'))btn.click();
   }
  }
  gallery();
