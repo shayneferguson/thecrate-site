@@ -2,11 +2,25 @@
 const $=s=>document.querySelector(s);
 const asset=name=>'store/assets/'+name+'.webp'+(name.startsWith('ink-')?'?v=motion1':'');
 const email='rhythmresearch028@gmail.com';
-const items=[
+const originals=[
  ['dirty','Dirty drums.',10.5],['instrumentalist','Instrumentalist.',13.5],['bars','Bars.',9.5],
  ['beats','Beats.',10.5],['rhymes','Rhymes.',12.5],['samplist','Samplist.',12.5],
  ['sweet','Sweet soul. Dirty drums.',10.5],['mean','Beautiful music with a mean streak.',10.5],['samples','Samples.',12.5]
 ].map(([id,title,width])=>({id,title,width}));
+const additions=[
+ ["lyricist", "Lyricist.", 12, [33.34, 35.0]],
+ ["boom-bap", "Boom Bap.", 12.5, [33.85, 35.78]],
+ ["hip-hop", "Hip Hop.", 11.5, [33.59, 35.39]],
+ ["vinyl", "Vinyl.", 11.5, [32.6, 33.9]],
+ ["record-collector", "Record Collector.", 13, [32.44, 33.66]],
+ ["crate-digger", "Crate Digger.", 11.5, [31.49, 32.23]],
+ ["loop-junkie", "Loop Junkie.", 11.5, [31.58, 32.37]],
+ ["dusty-fingers", "Dusty Fingers.", 12, [31.41, 32.12]],
+ ["breakbeat", "Breakbeat.", 13.5, [34.0, 35.99]],
+ ["soul-brother", "Soul Brother.", 12.5, [32.0, 33.0]],
+ ["soul-sister", "Soul Sister.", 9.779, [31.96, 32.93]]
+].map(([id,title,width,placement])=>({id,title,width,placement,art:'collection-02/'+id}));
+const items=[...originals,...additions];
 const find=id=>items.find(p=>p.id===id);
 const kind=t=>t==='tee'?'T-shirt':'Hoodie';
 const types=['tee','hoodie'];
@@ -37,7 +51,7 @@ const printTop={
 function photo(p,t){
  const hood=t==='hoodie',wide=hood&&p.id==='instrumentalist';
  const width=(wide?14:p.width)*(hood?525:610)/24/887*100;
- return '<span class="photo '+t+'" style="--width:'+width+'%;--print-top:'+printTop[p.id][hood?1:0]+'%"><span class="garment"><img class="blank" src="'+asset(t)+'" alt=""><img class="print" src="'+asset(p.id+(wide?'-h':''))+'" alt=""></span></span>';
+ return '<span class="photo '+t+'" style="--width:'+width+'%;--print-top:'+(p.placement||printTop[p.id])[hood?1:0]+'%"><span class="garment"><img class="blank" src="'+asset(t)+'" alt=""><img class="print" src="'+asset(p.art||p.id+(wide?'-h':''))+'" alt=""></span></span>';
 }
 let flat=false,active='all';
 $('#switchView').onclick=()=>{
@@ -47,10 +61,12 @@ $('#switchView').onclick=()=>{
 };
 function collection(filter){
  active=filter;
- const list=items.flatMap((p,i)=>(filter==='all'?(i%2?[...types].reverse():types):[filter]).map((t,j)=>({p,t,j}))).sort((a,b)=>a.j-b.j);
- $('#grid').innerHTML=list.map(({p,t})=>'<button class="product" data-id="'+p.id+'" data-type="'+t+'">'+(flat?photo(p,t):portrait(p,t))+'<span class="row"><strong class="name">'+p.title+'</strong>'+icon('plus')+'</span><span class="meta">'+kind(t)+'</span></button>').join('');
+ for(const [group,grid] of [[additions,'#new-grid'],[originals,'#grid']]){
+ const list=group.flatMap((p,i)=>(filter==='all'?(i%2?[...types].reverse():types):[filter]).map((t,j)=>({p,t,j}))).sort((a,b)=>a.j-b.j);
+ $(grid).innerHTML=list.map(({p,t})=>'<button class="product" data-id="'+p.id+'" data-type="'+t+'">'+(p.art||flat?photo(p,t):portrait(p,t))+'<span class="row"><strong class="name">'+p.title+'</strong>'+icon('plus')+'</span><span class="meta">'+kind(t)+'</span></button>').join('');
+ }
  document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===filter));
- $('#announce').textContent=list.length+(flat?' garments':' campaign photos');
+ $('#announce').textContent=document.querySelectorAll('.product').length+' garments';
 }
 // Layout in 210 × 315 portrait units. Centre at top of artwork, width,
 // baseline angle, horizontal fall per 100 vertical units, bow, taper, ink.
@@ -150,8 +166,8 @@ function product(p,type,frame='',chosen='',qty=1){
  const size=()=>input.hidden?chosen:input.value.trim();
  function gallery(){
   const look=studio.find(l=>l.p===p&&l.t===type);
-  const views={'Front':photo(p,type),'Print':'<img class="detail" alt="Print artwork" src="'+asset(p.id+(type==='hoodie'&&p.id==='instrumentalist'?'-h':''))+'">'};
-  views['Campaign']=portrait(p,type);
+  const views={'Front':photo(p,type),'Print':'<img class="detail" alt="Print artwork" src="'+asset(p.art||p.id+(type==='hoodie'&&p.id==='instrumentalist'?'-h':''))+'">'};
+  if(!p.art)views['Campaign']=portrait(p,type);
   if(look)views['On model']='<img class="model" alt="'+look.alt+'" src="'+asset(look.src)+'">';
   if(p===items[0]&&type==='hoodie'){
    views.B1=views.Campaign;

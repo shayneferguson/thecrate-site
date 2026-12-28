@@ -4,9 +4,9 @@ header,nav,footer,.toolbar,.filters,#bag,.bar,.row,.step,#featured{display:flex;
 header,footer,.toolbar,.bar,.row{justify-content:space-between}header,footer{padding:0 var(--pad);font-weight:600}header{height:82px;position:relative;border-bottom:1px solid #ffffff15;z-index:1}
 .mark{display:block;font-size:21px;font-weight:750;line-height:.83;letter-spacing:-.04em;color:var(--ink)}
 nav{gap:3vw;position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}nav a,footer a{display:flex;align-items:center;min-height:44px}nav,header button{font-size:15px}#bag{gap:6px}#bag svg{margin-right:3px}#count,h1 span,.toolbar span{color:var(--ink)}#menu{display:none}
-#collection{padding:clamp(36px,4vw,80px) var(--pad) 80px}.toolbar{margin-bottom:28px;align-items:baseline}.toolbar h2{font-size:clamp(40px,4.4vw,88px)}
+:is(#collection,#collection-01){padding:clamp(36px,4vw,80px) var(--pad) 80px}.toolbar{margin-bottom:28px;align-items:baseline}.toolbar h2{font-size:clamp(40px,4.4vw,88px)}
 .filters{gap:28px}.filters button{font-weight:600;color:var(--muted);position:relative}.filters [aria-pressed=true]{color:var(--ink)}.filters [aria-pressed=true]:after{content:"";position:absolute;bottom:2px;left:0;width:100%;height:2px;background:currentColor}
-#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 1.55vw}
+:is(#grid,#new-grid){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 1.55vw}
 .product{text-align:left;display:block}.photo{position:relative;display:block;aspect-ratio:1;background:#eee7e3;overflow:hidden}
 .garment{position:absolute;inset:0;transition:transform .4s ease-out}
 .blank{width:100%;height:100%;object-fit:contain;display:block}.print{position:absolute;left:52.31%;top:29.43%;transform:translateX(-50%);width:var(--width);height:auto}.hoodie .print{left:50%;top:29.2%}
@@ -21,7 +21,7 @@ label{display:block;margin-top:20px;font-weight:600}.step{gap:5px}.step button{w
 #panel .sizes:first-of-type{grid-template-columns:1fr 1fr}
 #panel .sizes button{min-width:0}
 .filters button{min-width:44px}
-@media(max-width:740px){#collection{scroll-margin-top:68px}}
+@media(max-width:740px){:is(#collection,#collection-01){scroll-margin-top:68px}}
 @media(prefers-reduced-motion:reduce){.product:hover .garment{transform:none}}
 :root{--studio:#e7dfdc;--bar:84px;--pad:4.25vw}
 header{height:var(--bar);background:var(--studio);border:0}
@@ -74,7 +74,7 @@ h1{font-size:10.55vw;line-height:.815;letter-spacing:-.091em;margin-left:-.052em
 .sizes button:hover{border-color:black}
 }
 @media(max-width:950px){
-#grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+:is(#grid,#new-grid){grid-template-columns:repeat(2,minmax(0,1fr))}
 #featured{right:4.5vw}
 .copy{left:4.5vw}
 .hero{max-height:95vw}
@@ -96,7 +96,7 @@ h1{font-size:14vw}
 .controls{bottom:2%;gap:4px}
 #featured .row{margin-top:0}
 .toolbar{flex-direction:column;gap:8px;margin-bottom:14px}
-#grid{gap:24px 10px}
+:is(#grid,#new-grid){gap:24px 10px}
 .product{align-self:start}
 .name{font-size:17px;overflow-wrap:anywhere}
 .product .row{gap:1px;margin-top:8px}
@@ -176,27 +176,27 @@ h1 br{display:none}h1::first-letter{letter-spacing:-.07em}
 /* Keep the portrait and its print registered in the tighter studio crop. */
 .shot.studio-crop > img{transform-origin:55% 0;transform:scale(1.67)}
 /* V2 phone review */
-#collection{scroll-margin:0}
-#collection .toolbar{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:0 4vw}
+:is(#collection,#collection-01){scroll-margin:0}
+:is(#collection,#collection-01) .toolbar{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:0 4vw}
 #switchView{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:500;letter-spacing:-.025em;grid-column:3;grid-row:1}
 #switchView svg{width:19px;height:19px}
-#grid .product{align-self:start}
-#grid .photo,#image:has(.photo),#image .photo{background:#efede9}
+:is(#grid,#new-grid) .product{align-self:start}
+:is(#grid,#new-grid) .photo,#image:has(.photo),#image .photo{background:#efede9}
 .photo .blank{mix-blend-mode:multiply}
 .photo .garment{inset:8%}
-#grid .photo{aspect-ratio:4/5}
-#grid .garment{inset:0 6%;height:auto;aspect-ratio:1;margin:auto}
+:is(#grid,#new-grid) .photo{aspect-ratio:4/5}
+:is(#grid,#new-grid) .garment{inset:0 6%;height:auto;aspect-ratio:1;margin:auto}
 #views button{min-height:44px}
 #views [aria-pressed=true]{font-weight:600}
 #views{border-bottom:1px solid var(--line);gap:clamp(12px,4vw,26px)}
-#grid .meta{margin-top:3px}
-#grid .product svg{flex:none}
+:is(#grid,#new-grid) .meta{margin-top:3px}
+:is(#grid,#new-grid) .product svg{flex:none}
 .piece .details p{line-height:1.35}
 @media(hover:hover){#switchView:hover span{text-decoration:underline;text-underline-offset:4px}}
 @media(max-width:950px){
-#collection .toolbar{grid-template-columns:1fr auto;row-gap:8px}
+:is(#collection,#collection-01) .toolbar{grid-template-columns:1fr auto;row-gap:8px}
 #switchView{grid-column:2;font-size:14px}
-#collection .filters{grid-column:1/-1;gap:24px;justify-content:flex-start}
+:is(#collection,#collection-01) .filters{grid-column:1/-1;gap:24px;justify-content:flex-start}
 }
 @media(max-width:740px){
 :root{--bar:60px}
@@ -209,13 +209,13 @@ h1 br{display:none}h1::first-letter{letter-spacing:-.07em}
 #featured .row{display:contents;font-size:14px}
 #featured svg{order:3;width:16px}
 .controls{right:2vw;gap:0}
-#collection{padding-top:28px;padding-bottom:54px}
-#collection .toolbar{margin-bottom:10px}
-#collection h2{font-size:clamp(29px,9.2vw,42px)}
-#collection .filters{font-size:15px;gap:18px;border-bottom:1px solid var(--line)}
+:is(#collection,#collection-01){padding-top:28px;padding-bottom:54px}
+:is(#collection,#collection-01) .toolbar{margin-bottom:10px}
+:is(#collection,#collection-01) h2{font-size:clamp(29px,9.2vw,42px)}
+:is(#collection,#collection-01) .filters{font-size:15px;gap:18px;border-bottom:1px solid var(--line)}
 .filters [aria-pressed=true]:after{bottom:-1px}
-#grid{gap:26px 9px}
-#grid .name{font-size:clamp(15px,4.35vw,20px);line-height:1.08;letter-spacing:-.043em}
+:is(#grid,#new-grid){gap:26px 9px}
+:is(#grid,#new-grid) .name{font-size:clamp(15px,4.35vw,20px);line-height:1.08;letter-spacing:-.043em}
 .piece .bar{padding-block:8px}
 .piece .details p{font-size:14px;margin-bottom:14px}
 .piece #image:has(.photo){height:min(36svh,88vw)}
@@ -295,4 +295,19 @@ h1 br{display:none}h1::first-letter{letter-spacing:-.07em}
  .hero:is([data-look=sweet],[data-look=mean]) .scene{background:#080808}
  .hero:is([data-look=sweet],[data-look=mean]) .scene>.shot{width:100cqw;top:-2cqw;transform:translateX(-50%);mask-image:linear-gradient(black 78%,transparent 100%)}
  .hero[data-look=sweet] .scene>.shot{top:-7cqw}
+}
+
+.earlier{display:flex;align-items:center;grid-column:3;grid-row:1;min-height:44px;font-size:15px;font-weight:500}
+#collection-01{border-top:1px solid var(--line)}
+#new-grid .photo{aspect-ratio:1}
+#new-grid .garment{inset:0 4%}
+@media(max-width:900px){.earlier{grid-column:2;font-size:14px}}
+@media(max-width:740px){
+ :is(#collection,#collection-01) h2{font-size:clamp(25px,8.1vw,42px)}
+ #new-grid .garment{inset:0 2%}
+}
+@media(max-width:400px){
+ :is(#collection,#collection-01) .toolbar{column-gap:6px}
+ #switchView,.earlier{font-size:13px}
+ #switchView svg{display:none}
 }
