@@ -29,16 +29,28 @@ function show(title,body){
 }
 $('#dismiss').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog&&e.clientX<dialog.getBoundingClientRect().left)dialog.close()};
+// Top of artwork as a percentage of the square mockup, tee then hoodie.
+const printTop={
+ dirty:[31,33], instrumentalist:[34,37], bars:[32.5,35], beats:[33,35.5],
+ rhymes:[33,36], samplist:[33,36], samples:[33,36], sweet:[29.43,29.2], mean:[29.43,29.2]
+};
 function photo(p,t){
  const hood=t==='hoodie',wide=hood&&p.id==='instrumentalist';
  const width=(wide?14:p.width)*(hood?525:610)/24/887*100;
- return '<span class="photo '+t+'" style="--width:'+width+'%"><span class="garment"><img class="blank" src="'+asset(t)+'" alt=""><img class="print" src="'+asset(p.id+(wide?'-h':''))+'" alt=""></span></span>';
+ return '<span class="photo '+t+'" style="--width:'+width+'%;--print-top:'+printTop[p.id][hood?1:0]+'%"><span class="garment"><img class="blank" src="'+asset(t)+'" alt=""><img class="print" src="'+asset(p.id+(wide?'-h':''))+'" alt=""></span></span>';
 }
+let flat=false,active='all';
+$('#switchView').onclick=()=>{
+ flat=!flat;
+ $('#switchView span').textContent=flat?'Show campaign':'Show garments';
+ collection(active);
+};
 function collection(filter){
+ active=filter;
  const list=items.flatMap((p,i)=>(filter==='all'?(i%2?[...types].reverse():types):[filter]).map((t,j)=>({p,t,j}))).sort((a,b)=>a.j-b.j);
- $('#grid').innerHTML=list.map(({p,t})=>'<button class="product" data-id="'+p.id+'" data-type="'+t+'">'+portrait(p,t)+'<span class="row"><strong class="name">'+p.title+'</strong>'+icon('plus')+'</span><span class="meta">'+kind(t)+'</span></button>').join('');
+ $('#grid').innerHTML=list.map(({p,t})=>'<button class="product" data-id="'+p.id+'" data-type="'+t+'">'+(flat?photo(p,t):portrait(p,t))+'<span class="row"><strong class="name">'+p.title+'</strong>'+icon('plus')+'</span><span class="meta">'+kind(t)+'</span></button>').join('');
  document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===filter));
- $('#announce').textContent=list.length+' garments';
+ $('#announce').textContent=list.length+(flat?' garments':' campaign photos');
 }
 // Layout in 210 × 315 portrait units. Centre at top of artwork, width,
 // baseline angle, horizontal fall per 100 vertical units, bow, taper, ink.
@@ -55,7 +67,9 @@ const shots={
 };
 function portrait(p,t){
  const [f,x]=shots[p.id][t];
- const art=x?'<img class="ink" alt="" src="'+asset('ink-'+f)+'">':'';
+ // Follow the torso in the original 210 x 315 campaign frame.
+ const [dx,dy]=({A2:[1,4],C2:[0,7],E2:[1,6],E3:[2,8],J1:[0,5],K1:[0,6],I1:[0,4],K3:[0,4]})[f]||[0,0];
+ const art=x?'<img class="ink" style="translate:'+dx/210*100+'% '+dy/315*100+'%" alt="" src="'+asset('ink-'+f)+'">':'';
  return '<span class="shot'+(f==='A1'||f==='A2'?' studio-crop':'')+'"><img alt="" src="'+asset(x?'look-'+f:f)+'">'+art+'</span>';
 }
 
@@ -95,7 +109,7 @@ function info(){
 const step=n=>'<div class="step"><button type="button" aria-label="Decrease quantity" data-delta="-1">−</button><output>'+n+'</output><button type="button" aria-label="Increase quantity" data-delta="1">+</button></div>';
 function product(p,type,fromLook=false,chosen='',qty=1){
  const other=chosen&&!sizes.includes(chosen);
- show(p.title,'<div class="gallery"><div id="image"></div><div id="views"></div></div><div class="details"><p>We’ll confirm price, availability and delivery by email before payment.</p><form><strong>Garment</strong><div class="sizes">'+types.map(t=>'<button type="button" aria-pressed="'+(t===type)+'" data-style="'+t+'">'+kind(t)+'</button>').join('')+'</div><strong>Preferred size</strong><div class="sizes">'+[...sizes,'Other'].map(s=>'<button type="button" data-size="'+s+'" aria-pressed="'+(chosen===s||Boolean(other&&s==='Other'))+'">'+s+'</button>').join('')+'</div><input id="custom" placeholder="Enter preferred size" aria-label="Other preferred size" maxlength="24" '+(other?'':'hidden')+'><div class="row" style="margin-top:18px"><strong>Quantity</strong>'+step(qty)+'</div><div class="notice" role="alert"></div><button class="cta">Add to bag '+icon('plus')+'</button></form></div>');
+ show(p.title,'<div class="gallery"><div id="image"></div><div id="views"></div></div><div class="details"><p>We’ll email pricing and delivery options before payment.</p><form><strong>Garment</strong><div class="sizes">'+types.map(t=>'<button type="button" aria-pressed="'+(t===type)+'" data-style="'+t+'">'+kind(t)+'</button>').join('')+'</div><strong>Preferred size</strong><div class="sizes">'+[...sizes,'Other'].map(s=>'<button type="button" data-size="'+s+'" aria-pressed="'+(chosen===s||Boolean(other&&s==='Other'))+'">'+s+'</button>').join('')+'</div><input id="custom" placeholder="Enter preferred size" aria-label="Other preferred size" maxlength="24" '+(other?'':'hidden')+'><div class="row" style="margin-top:18px"><strong>Quantity</strong>'+step(qty)+'</div><div class="notice" role="alert"></div><button class="cta">Add to bag '+icon('plus')+'</button></form></div>');
  dialog.classList.add('piece');
  const input=$('#custom');
  input.value=other?chosen:'';
@@ -119,7 +133,7 @@ function product(p,type,fromLook=false,chosen='',qty=1){
     for(const el of $('#views').children)el.setAttribute('aria-pressed',el===btn);
    };
    $('#views').append(btn);
-   if(label===(views.B1?looks[fromLook?current:0].src:'Campaign'))btn.click();
+   if(label===(fromLook&&views.B1?looks[current].src:'Front'))btn.click();
   }
  }
  gallery();
