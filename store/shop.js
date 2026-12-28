@@ -77,8 +77,7 @@ function display(i){
  current=(i+looks.length)%looks.length;
  const {p,t,src,alt}=looks[current];
  const scene=$('.scene');
- if(scene.tagName==='VIDEO'){clip(scene,src);scene.setAttribute('aria-label',alt);syncMotion()}
- else{scene.src=asset(src);scene.alt=alt}
+ scene.src=asset(src);scene.alt=alt;
  $('.hero').dataset.look=src;
  $('#featured').innerHTML='<span class="crop"><img src="'+asset(src)+'" alt=""></span><span class="row">'+p.title+icon('arrow')+'</span><span>'+kind(t)+'</span>';
  $('#featured').onclick=()=>product(p,t,true);
@@ -87,7 +86,7 @@ function display(i){
 display(0);
 $('#prev').onclick=()=>display(current-1);
 $('#next').onclick=()=>display(current+1);
-$('#looks').innerHTML=looks.map(({p,t,src,alt},i)=>'<button data-id="'+p.id+'" data-type="'+t+'"><img loading="lazy" src="'+asset(src)+'" alt="'+alt+'"><span class="row">0'+(i+1)+' &nbsp; / &nbsp; '+p.title+' '+kind(t)+icon('arrow')+'</span></button>').join('');
+$('#looks').innerHTML=looks.map(({p,t,src,alt},i)=>'<button data-id="'+p.id+'" data-type="'+t+'"><img width="896" height="1344" loading="lazy" src="'+asset(src)+'" alt="'+alt+'"><span class="row">0'+(i+1)+' &nbsp; / &nbsp; '+p.title+' '+kind(t)+icon('arrow')+'</span></button>').join('');
 dialog.addEventListener('click',e=>{if(e.target.closest('a[href="#lookbook"]'))dialog.close()});
 $('#menu').onclick=()=>show('The Crate.', '<div class="menu">'+$('nav').innerHTML+'</div>');
 function info(){
@@ -174,55 +173,3 @@ function review(){
  $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(draft.value);$('.notice').textContent='Copied. Paste into your email app.'}catch{draft.select();$('.notice').textContent='Message selected. Use Copy on your device.'}};
  $('#edit').onclick=viewBag;
 }
-
-const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-const pauseMotion=document.createElement('button');
-pauseMotion.className='motion';
-const hero=$('.hero');
-hero.append(pauseMotion);
-const panels=[hero,...document.querySelectorAll('#looks button')];
-const visible=new Set();
-let paused=reduce.matches || !!navigator.connection?.saveData;
-function syncMotion(){
- pauseMotion.textContent=paused?'▶':'Ⅱ';
- pauseMotion.setAttribute('aria-label',paused?'Play motion':'Pause motion');
- for(const panel of panels){
-  const v=panel.querySelector('video');
-  if(paused || !visible.has(panel)||document.hidden||dialog.open){v.pause();continue}
-  if(!v.getAttribute('src'))v.src=v.dataset.src;
-  v.play().catch(()=>{});
- }
-}
-function clip(v,src){
- v.pause();v.removeAttribute('src');v.poster=asset(src);
- v.dataset.src='store/assets/hero-'+src+'.mp4';
- v.load();
-}
-const watch=new IntersectionObserver(entries=>{
- for(const e of entries)e.isIntersecting?visible.add(e.target):visible.delete(e.target);
- syncMotion()
-},{threshold:.05});
-panels.forEach((panel,i)=>{
- const v=document.createElement('video');
- v.playsInline=true;v.loop=true;v.muted=true;v.preload='none';
- v.setAttribute('aria-hidden','true');
- const img=panel.querySelector('img');
- v.className=i?'reel':'scene';
- img.replaceWith(v);
- if(i){panel.setAttribute('aria-label',looks[i-1].alt);clip(v,looks[i-1].src)}
- else{v.setAttribute('aria-label',img.alt);v.removeAttribute('aria-hidden');clip(v,hero.dataset.look)}
- watch.observe(panel);
-});
-const bookMotion=pauseMotion.cloneNode();
-bookMotion.className='under';
-$('#lookbook .toolbar').append(bookMotion);
-function toggleMotion(value){
- paused=value;
- bookMotion.textContent=paused?'Play motion':'Pause motion';
- syncMotion();
-}
-pauseMotion.onclick=bookMotion.onclick=()=>toggleMotion(!paused);
-toggleMotion(paused);
-reduce.addEventListener('change',()=>toggleMotion(reduce.matches));
-document.addEventListener('visibilitychange',syncMotion);
-new MutationObserver(syncMotion).observe(dialog,{attributes:true,attributeFilter:['open']});
