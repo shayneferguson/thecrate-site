@@ -195,7 +195,7 @@ function syncMotion(){
 }
 function clip(v,src){
  v.pause();v.removeAttribute('src');v.poster=asset(src);
- v.dataset.src='store/assets/'+(v.classList.contains('scene')?'hero-':'')+src+'.mp4';
+ v.dataset.src='store/assets/hero-'+src+'.mp4';
  v.load();
 }
 const watch=new IntersectionObserver(entries=>{

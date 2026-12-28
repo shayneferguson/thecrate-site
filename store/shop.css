@@ -60,7 +60,7 @@ h1{font-size:10.55vw;line-height:.815;letter-spacing:-.091em;margin-left:-.052em
 #image{display:grid;place-items:center;background:#141414;height:min(68vh,55vw);overflow:hidden}
 #image .photo{width:min(100%,68vh)}
 #image:has(.photo){background:#eee7e3}
-.model{height:min(68vh,55vw);max-width:100%;object-fit:contain}
+.model{display:block;width:100%;height:auto}
 #image:has(.model){background:var(--studio)}
 .detail{width:82%;max-height:50vh;object-fit:contain}
 #views{display:flex;justify-content:center;gap:24px;font-size:14px}
@@ -108,7 +108,7 @@ dialog{padding-inline:16px}
 .piece #panel,#looks{display:block}
 .piece{height:100%}
 .details{padding:12px 0 0}
-#image,.model{height:39svh}
+#image{height:39svh}
 #image .photo{width:min(100%,39svh)}
 .detail{max-height:33svh}
 #looks button{display:block;margin-bottom:32px;width:100%}
@@ -158,9 +158,22 @@ h1 br{display:none}h1::first-letter{letter-spacing:-.07em}
 .shot{position:relative;display:block;aspect-ratio:2/3;overflow:hidden;isolation:isolate;background:#111}
 .shot>img:first-child{width:100%;display:block;height:100%;object-fit:cover}
 .ink{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-#image .shot{height:min(68vh,55vw);max-width:100%}
+/* Let the portrait determine the gallery height. Crop only below the print. */
+#image:has(.shot,.model){height:auto;display:block}
+#image .shot{width:100%;aspect-ratio:4/5}
+#image .shot>img{object-position:center top}
+#image .studio-crop{aspect-ratio:2/3}
+@media(min-width:741px){
+ .piece{width:min(100%,clamp(790px,118svh,1180px))}
+ .piece #panel{grid-template-columns:1fr 1fr}
+}
+@media(max-width:740px){
+ .piece .bar{margin-bottom:0}
+ .piece .gallery{margin-inline:-16px}
+ .piece #views{padding-inline:12px}
+}
 #views{gap:12px;flex-wrap:wrap}
 #views button{min-width:30px}
-@media(max-width:740px){#image .shot{height:39svh}#views{gap:8px;font-size:13px}}
+@media(max-width:740px){#views{gap:8px;font-size:13px}}
 /* Keep the portrait and its print registered in the tighter studio crop. */
 .shot.studio-crop > img{transform-origin:55% 0;transform:scale(1.67)}
