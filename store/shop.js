@@ -85,21 +85,44 @@ const studio=[
  {p:items[0],t:'hoodie',src:'fit',alt:'Dirty drums. hoodie with army green cargos, grey beanie and black skate shoes'},
  {p:items[1],t:'hoodie',src:'second',alt:'Instrumentalist. hoodie with olive fatigue pants'}
 ];
-const looks=['B1','B4'].map((src,i)=>({p:items[0],t:'hoodie',src,alt:['Dirty drums. hoodie seen from inside the record bin','Window light across the Dirty drums. hoodie while digging for vinyl'][i]}));
+const looks=[
+ ['dirty','hoodie'],['instrumentalist','hoodie'],['beats','tee'],
+ ['samplist','tee'],['bars','hoodie'],['sweet','hoodie'],
+ ['rhymes','tee'],['mean','hoodie'],['samples','hoodie']
+];
+const scene=$('.scene');
 let current=0;
 function display(i){
  current=(i+looks.length)%looks.length;
- const {p,t,src,alt}=looks[current];
- const scene=$('.scene');
- scene.src=asset(src);scene.alt=alt;
- $('.hero').dataset.look=src;
- $('#featured').innerHTML='<span class="crop"><img src="'+asset(src)+'" alt=""></span><span class="row">'+p.title+icon('arrow')+'</span><span>'+kind(t)+'</span>';
- $('#featured').onclick=()=>product(p,t,src);
- $('#index').textContent='0'+(current+1)+'  /  02';
+ const [id,t]=looks[current],p=find(id),frame=id==='dirty'?'B1':'Campaign';
+ $('.hero').dataset.look=id;
+ scene.innerHTML=portrait(p,t);
+ scene.setAttribute('aria-label','View '+p.title+' '+kind(t));
+ $('#featured').innerHTML='<span class="row">'+p.title+icon('arrow')+'</span><span>'+kind(t)+'</span>';
+ scene.onclick=$('#featured').onclick=()=>product(p,t,frame);
+ $('#index').textContent=String(current+1).padStart(2,'0')+'  /  '+String(looks.length).padStart(2,'0');
 }
 display(0);
 $('#prev').onclick=()=>display(current-1);
 $('#next').onclick=()=>display(current+1);
+let start;
+const hero=$('.hero');
+hero.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+hero.addEventListener('touchcancel',()=>{start=null});
+hero.addEventListener('touchend',e=>{
+ if(!start)return;
+ const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
+ start=null;
+ if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.6){
+  if(e.cancelable)e.preventDefault();
+  display(current+(dx<0?1:-1));
+ }
+},{passive:false});
+hero.addEventListener('keydown',e=>{
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+  e.preventDefault(); display(current+(e.key==='ArrowLeft'?-1:1));
+ }
+});
 // Each spread pairs a lead portrait with two companion photographs.
 const spreads=[
  [['instrumentalist','hoodie'],['samplist','tee'],['samples','hoodie']],

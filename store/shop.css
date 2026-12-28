@@ -264,3 +264,35 @@ h1 br{display:none}h1::first-letter{letter-spacing:-.07em}
  #lookbook{padding-bottom:42px}
 }
 @media(min-width:901px){#looks button:not(:first-child) .shot{aspect-ratio:2/3}}
+
+/* Manual campaign selection. Keep both layers inside one 2:3 frame. */
+.hero .scene{overflow:hidden;container-type:size;background:#141414;touch-action:pan-y pinch-zoom}
+.scene>.shot{position:absolute;left:50%;top:var(--focus,24%);transform:translate(-50%,calc(-1 * var(--focus,24%)));width:max(100cqw,66.67cqh)}
+.scene:focus-visible{outline-offset:-4px}
+.hero .copy{pointer-events:none}
+.hero .cta{pointer-events:auto}
+.hero[data-look=beats],.hero[data-look=mean]{--focus:36%}
+#featured{width:min(21vw,300px);line-height:1.15}
+#featured .row{justify-content:flex-start;gap:8px;margin:0 0 4px}
+@media(max-width:1050px) and (min-width:741px){
+ #featured{width:21vw;left:4.25vw}
+ .controls{right:54.3%;gap:0}
+ .controls button{width:40px}
+}
+@media(max-width:740px){
+ .hero{min-height:min(161vw,770px)}
+ .hero .scene{--focus:38%}
+ #featured{width:54%;display:block;letter-spacing:-.025em}
+ #featured .row{display:flex;line-height:1.05;margin:0 0 2px;font-size:15px}
+ #featured>span:last-child{font-size:13px}
+ #featured svg{flex:none}
+ .hero[data-look=mean] #featured,.hero[data-look=sweet] #featured{height:60px;bottom:5px}
+ .hero:after{background:linear-gradient(transparent,rgba(0,0,0,.18) 21%,rgba(0,0,0,.86))}
+}
+@media(max-width:355px){#featured{width:50%}#featured .row{font-size:14px;gap:3px}}
+@media(max-width:740px){
+ .hero{min-height:max(552px,min(161vw,142vw + 90px))}
+ .hero:is([data-look=sweet],[data-look=mean]) .scene{background:#080808}
+ .hero:is([data-look=sweet],[data-look=mean]) .scene>.shot{width:100cqw;top:-2cqw;transform:translateX(-50%);mask-image:linear-gradient(black 78%,transparent 100%)}
+ .hero[data-look=sweet] .scene>.shot{top:-7cqw}
+}
