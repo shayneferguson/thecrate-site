@@ -95,7 +95,7 @@ function collection(filter){
 // Approved portraits include the print and its fabric shading in a single frame.
 function portrait(p,t){
  const file='campaign-80/'+p.id+(isGrey(t)?'-heather':'-black')+(isHood(t)?'-hoodie':'-tee');
- return '<span class="shot"><img loading="lazy" alt="'+escapeText(p.title+' '+garmentName(t))+'" src="'+asset(file)+'"></span>';
+ return '<span class="shot"><img loading="lazy" alt="'+escapeText(p.title+' '+garmentName(t))+'" src="'+asset(file)+'?v=portraits80b"></span>';
 }
 
 document.addEventListener('click',e=>{
@@ -169,7 +169,7 @@ hero.addEventListener('keydown',e=>{
 // Each spread pairs a lead portrait with two companion photographs.
 const firstBook=[
  [['instrumentalist','hoodie'],['samplist','tee'],['samples','hoodie']],
- [['dirty','hoodie','B4'],['beats','tee'],['bars','hoodie']],
+ [['dirty','hoodie'],['beats','tee'],['bars','hoodie']],
  [['sweet','tee'],['rhymes','tee'],['mean','hoodie']]
 ];
 const secondBook=[
