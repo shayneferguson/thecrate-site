@@ -452,3 +452,26 @@ h1 br{display:none}h1::first-letter{letter-spacing:-.07em}
 .photo.heather-hoodie .blank{filter:none}
 
 #image .shot:has(img[src*="campaign-80/"]){aspect-ratio:2/3}
+.hero[data-look=street] .copy{bottom:6%}
+.hero[data-look=street] .cta{margin:0}
+@media(max-width:800px){
+.hero[data-look=street] .copy{bottom:4.4%}
+.hero[data-look=street] h1{font-size:11.6vw;letter-spacing:-.077em}
+.hero[data-look=street] .cta{margin:3.1vw 0 0}
+}
+@media(max-width:375px){.hero[data-look=street] .copy{bottom:3%}}
+@media(max-width:800px){
+.hero[data-look=street]:after{background:linear-gradient(0deg,#000b,transparent 16%)}
+.hero[data-look=street] .copy{top:5%;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;pointer-events:none}
+.hero[data-look=street] h1{font-size:16vw;line-height:.89;white-space:normal;width:74vw}
+.hero[data-look=street] .cta{pointer-events:auto}
+}
+[data-shoot=crates] .hero[data-look=street]:after{background:linear-gradient(180deg,#000a,transparent 24%),linear-gradient(0deg,#000b,transparent 18%)}
+@media(max-width:800px){
+[data-shoot=crates] .hero[data-look=street] h1{font-size:14.4vw}
+[data-shoot=crates] .hero[data-look=street]:after{background:linear-gradient(180deg,#000c,transparent 36%),linear-gradient(0deg,#000c,transparent 20%)}
+}
+@media(min-width:801px){
+[data-shoot=crates] .hero[data-look=street] .copy{top:4%;bottom:5%;align-items:flex-start;flex-direction:column;justify-content:space-between;pointer-events:none}
+[data-shoot=crates] .hero[data-look=street] .cta{pointer-events:auto}
+}

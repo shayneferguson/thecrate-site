@@ -1,6 +1,6 @@
 'use strict';
 const $=s=>document.querySelector(s);
-const asset=name=>'store/assets/'+name+'.webp'+(/^(ink-|type-|collection-02\/hip-hop|collection-02\/boom-bap|heather-|B[14]$)/.test(name)?'?v=boxorange01':'');
+const asset=name=>name==='crates-WalkPhone'?'store/assets/crates-WalkPhone.webp?v=chest03':(name.startsWith('wax-Walk')||name.startsWith('crates-Walk'))?'store/assets/'+name+'.webp?v=wax01':'store/assets/'+name+'.webp'+(/^(ink-|type-|collection-02\/hip-hop|collection-02\/boom-bap|heather-|B[14]$)/.test(name)?'?v=boxorange01':'');
 const email='rhythmresearch028@gmail.com';
 // Keep each print and its underlying photograph in the same paint.
 function revealPair(event){
@@ -110,7 +110,7 @@ const studio=[
  {p:items[1],t:'hoodie',src:'second',alt:'Instrumentalist. hoodie with olive fatigue pants'}
 ];
 function streetPhoto(name){
- return '<picture class="streetpic"><source media="(max-width:800px)" srcset="'+asset(name+'-WalkPhone')+'"><img alt="" fetchpriority="high" src="'+asset(name+'-WalkWide')+'"></picture>';
+ return '<picture class="streetpic"><source media="(max-width:800px)" srcset="'+asset(name+'-WalkPhone')+'"><img alt="" fetchpriority="high" src="'+asset((name==='crates'?'wax':name)+'-WalkWide')+'"></picture>';
 }
 function shopTees(){
  collection('tee');
@@ -132,8 +132,8 @@ function display(i){
  $('.hero').dataset.look=id;
  $('#index').textContent=String(current+1).padStart(2,'0')+'  /  '+String(looks.length).padStart(2,'0');
  if(id==='street'){
-  scene.innerHTML=streetPhoto('street')+heatherFabric()+streetPhoto('type');
-  scene.setAttribute('aria-label','Shop Rhythm Research T-shirts from the downtown group portrait');
+  scene.innerHTML=streetPhoto(document.body.dataset.shoot);
+  scene.setAttribute('aria-label','Shop Rhythm Research T-shirts from Find your people.');
   scene.onclick=shopTees;
   return;
  }
