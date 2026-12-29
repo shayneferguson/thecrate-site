@@ -313,3 +313,78 @@ h1 br{display:none}h1::first-letter{letter-spacing:-.07em}
 }
 
 #new-grid .photo{aspect-ratio:4/5} #new-grid .garment{inset:0 6%} #image .shot:has(img[src*="look-02"]){aspect-ratio:2/3} .jump{font-size:14px;margin-left:auto;min-height:44px;display:flex;align-items:center} @media(max-width:1100px){#collection .toolbar{grid-template-columns:1fr auto}#newView{grid-column:2}#collection .filters{grid-column:1/-1;gap:14px}} @media(max-width:365px){#collection .filters{gap:8px;font-size:14px}.jump{font-size:12px}}
+
+#lookbook .toolbar{padding-bottom:4px}
+.editions{display:flex;margin:0 var(--pad) clamp(16px,2vw,30px);border-bottom:1px solid var(--line);gap:28px}
+.editions button{min-height:46px;font-weight:600;letter-spacing:-.03em;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.editions button[aria-pressed=true]{color:var(--ink);border-color:currentColor}
+@media(hover:hover){.editions button:hover{color:var(--ink)}}
+#looks .spread.pair:nth-child(n){grid-template-columns:repeat(2,minmax(0,1fr))}
+#looks .spread.pair button:first-child{grid-column:1;grid-row:1}
+#looks .spread.pair button .shot{aspect-ratio:4/5}
+@media(max-width:900px){
+ #looks .spread.pair button .shot{aspect-ratio:2/3}
+ #looks .pair button:first-child .credit{margin:10px 3vw 0;gap:3px 6px;grid-template-columns:1fr auto}
+ #looks .pair button:first-child .number{grid-column:1;grid-row:2;font-size:12px}
+ #looks .pair button:first-child .lookname{grid-column:1;grid-row:1;font-size:clamp(16px,4.25vw,24px)}
+ #looks .pair button:first-child .style{grid-column:1;grid-row:2;font-size:13px;margin-left:24px}
+ #looks .pair button:first-child svg{grid-column:2;width:16px;height:16px}
+}
+
+/* Edge-to-edge photography, inset captions */
+:is(#collection,#collection-01){padding-inline:0}
+:is(#collection,#collection-01) .toolbar{margin-inline:var(--pad)}
+:is(#grid,#new-grid),#looks .spread:nth-child(n){column-gap:0;padding-inline:0}
+.product :is(.row,.meta){margin-inline:clamp(10px,2.4vw,32px)}
+@media(min-width:951px){
+ #new-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #new-grid .product{grid-column:span 2}
+ #new-grid:has(> :nth-child(22)) .product:nth-last-child(-n+4),#new-grid:has(> :nth-child(11):last-child) .product:nth-last-child(-n+2){grid-column:span 3}
+}
+@media(min-width:901px){
+ #looks .credit{margin-inline:2vw}
+ #looks .spread:nth-child(n){grid-template-columns:1.2fr 1fr 1fr}
+ #looks .spread:nth-child(even){grid-template-columns:1fr 1fr 1.2fr}
+ #looks .spread.pair:nth-child(n){grid-template-columns:1fr 1fr}
+}
+.piece #image:has(.photo){height:auto}
+.piece #image .photo{width:100%;aspect-ratio:1}
+.piece #image .garment{inset:0}
+.piece #image:has(.detail){height:auto;aspect-ratio:1}
+.piece #image .detail{width:100%;max-height:100%}
+@media(min-width:741px){
+ .piece .gallery{margin-left:-28px}
+ .piece .bar{margin-bottom:0}
+ .piece #panel{align-items:start}
+ .piece .details{padding-top:24px}
+ .hero .scene{width:100%}
+ .hero:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#000b,transparent 54%),linear-gradient(0deg,#0009,transparent 20%)}
+ .hero :is(.copy,#featured,.controls){color:white;z-index:1}
+ .hero .copy .cta{background:white;color:var(--ink)}
+ .hero .controls{right:var(--pad)}
+}
+@media(max-width:740px){
+ .hero:is([data-look=sweet],[data-look=mean]) .scene>.shot{width:max(100cqw,66.67cqh);top:35%;transform:translate(-50%,-35%);mask-image:none}
+}
+.product .shot,#looks .shot{width:100%}
+@media(max-width:950px){
+ :is(#grid,#new-grid) .product:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media(min-width:741px){
+ .hero{min-height:65vw}
+ .hero[data-look=beats]{--focus:27%}
+ .hero[data-look=mean]{--focus:23%}
+ .hero[data-look=bars]{--focus:18%}
+ .hero[data-look=rhymes]{--focus:16%}
+ .hero[data-look=samplist]{--focus:18%}
+ .hero[data-look=samples]{--focus:19%}
+ .hero[data-look=dirty]{--focus:20%}
+ .hero[data-look=instrumentalist]{--focus:19%}
+ .hero .copy{left:4vw}
+ .hero h1{font-size:9vw}
+}
+@media(max-width:740px){
+ .hero[data-look=sweet] .copy{bottom:74px}
+ .hero[data-look=sweet] h1{font-size:min(15vw,10svh)}
+ .hero[data-look=sweet] .cta{margin-top:6px;min-height:44px}
+}

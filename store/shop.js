@@ -160,17 +160,30 @@ hero.addEventListener('keydown',e=>{
  }
 });
 // Each spread pairs a lead portrait with two companion photographs.
-const spreads=[
+const firstBook=[
  [['instrumentalist','hoodie'],['samplist','tee'],['samples','hoodie']],
  [['dirty','hoodie','B4'],['beats','tee'],['bars','hoodie']],
  [['sweet','tee'],['rhymes','tee'],['mean','hoodie']]
 ];
-$('#looks').innerHTML=spreads.map((spread,i)=>'<div class="spread">'+spread.map(([id,t,frame='Campaign'],j)=>{
+const secondBook=[
+ [['record-collector','tee'],['vinyl','hoodie'],['crate-digger','tee']],
+ [['lyricist','tee'],['hip-hop','tee'],['boom-bap','hoodie']],
+ [['dusty-fingers','tee'],['loop-junkie','hoodie'],['breakbeat','tee']],
+ [['soul-brother','tee'],['soul-sister','hoodie']]
+];
+function showBook(edition){
+ const spreads=edition==='02'?secondBook:firstBook;
+ document.querySelectorAll('[data-edition]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.edition===edition));
+ $('#lookbook .toolbar a').href=edition==='02'?'#collection':'#collection-01';
+ $('#looks').innerHTML=spreads.map((spread,i)=>'<div class="spread'+(spread.length===2?' pair':'')+'">'+spread.map(([id,t,frame='Campaign'],j)=>{
  const p=find(id);
  const image=frame==='B4'?'<span class="shot"><img loading="lazy" alt="" src="'+asset(frame)+'"></span>':portrait(p,t);
  return '<button data-id="'+id+'" data-type="'+t+'" data-frame="'+frame+'">'+image+
- '<span class="credit"><span class="number">0'+(3*i+j+1)+'</span><span class="lookname">'+p.title+'</span><span class="style">'+kind(t)+'</span>'+icon('arrow')+'</span></button>';
+ '<span class="credit"><span class="number">'+String(3*i+j+1).padStart(2,'0')+'</span><span class="lookname">'+p.title+'</span><span class="style">'+kind(t)+'</span>'+icon('arrow')+'</span></button>';
 }).join('')+'</div>').join('');
+}
+document.querySelectorAll('[data-edition]').forEach(b=>b.onclick=()=>showBook(b.dataset.edition));
+showBook('02');
 dialog.addEventListener('click',e=>{if(e.target.closest('a[href="#lookbook"]'))dialog.close()});
 $('#menu').onclick=()=>show('The Crate.', '<div class="menu">'+$('nav').innerHTML+'</div>');
 function info(){
