@@ -66,10 +66,20 @@ const printTop={
  dirty:[31,33], instrumentalist:[34,37], bars:[32.5,35], beats:[33,35.5],
  rhymes:[33,36], samplist:[33,36], samples:[33,36], sweet:[29.43,29.2], mean:[29.43,29.2]
 };
+function printMarkup(p,t,cls){
+ const src=asset(printFile(p,t)),alt=cls==='detail'?'Print artwork':'';
+ if(p.id!=='sweet'&&p.id!=='mean')return '<img class="'+cls+'" src="'+src+'" alt="'+alt+'">';
+ // Right-align both signature lines with the last word, preserving the original letterforms.
+ const [h,edge,base,rhythm,split,research]=p.id==='sweet'?[745,620,645,694,718,720]:[728,482,632,679,703,705];
+ const gap=12, target=base+gap;
+ const part=(top,end,dx,dy)=>'<img src="'+src+'" alt="" style="clip-path:inset('+100*top/h+'% 0 '+100*(h-end)/h+'% 0);transform:translate('+100*dx/620+'%,'+100*dy/h+'%)">';
+ return '<span class="'+cls+' aligned-mark" style="--ratio:620/'+h+'" '+(alt?'role="img" aria-label="'+alt+'"':'aria-hidden="true"')+'>'+
+  part(0,base+6,0,0)+part(rhythm-5,split,edge-126,target-rhythm)+part(split,h,edge-160,target+25-research)+'</span>';
+}
 function photo(p,t){
  const hood=isHood(t),wide=hood&&p.id==='instrumentalist';
  const width=(wide?14:p.width)*(hood?525:610)/24/887*100;
- return '<span class="photo '+t+(t==='heather-hoodie'?' hoodie':'')+'" style="--width:'+width+'%;--print-top:'+(p.placement||printTop[p.id])[hood?1:0]+'%"><span class="garment"><img class="blank" src="'+asset(t)+'" alt=""><img class="print" src="'+asset(printFile(p,t))+'" alt=""></span></span>';
+ return '<span class="photo '+t+(t==='heather-hoodie'?' hoodie':'')+'" style="--width:'+width+'%;--print-top:'+(p.placement||printTop[p.id])[hood?1:0]+'%"><span class="garment"><img class="blank" src="'+asset(t)+'" alt="">'+printMarkup(p,t,'print')+'</span></span>';
 }
 let newFlat=false;
 $('#newView').onclick=()=>{
@@ -227,7 +237,7 @@ function product(p,type,frame='',chosen='',qty=1){
  function gallery(){
   $('#image').classList.toggle('heather-view',isGrey(type));
   const look=studio.find(l=>l.p===p&&l.t===type);
-  const views={'Front':photo(p,type),'Print':'<img class="detail" alt="Print artwork" src="'+asset(printFile(p,type))+'">'};
+  const views={'Front':photo(p,type),'Print':printMarkup(p,type,'detail')};
   views.Campaign=portrait(p,type);
   if(look)views['On model']='<img class="model" alt="'+look.alt+'" src="'+asset(look.src)+'">';
   if(p===items[0]&&type==='hoodie'){

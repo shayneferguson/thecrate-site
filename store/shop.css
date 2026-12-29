@@ -458,3 +458,8 @@ h1 br{display:none}h1::first-letter{letter-spacing:-.07em}
  .hero:is([data-look=boom-bap],[data-look=soul-sister],[data-look=breakbeat]) .scene{--focus:19%}
  .hero[data-look=dusty-fingers] .scene{--focus:26%}
 }
+
+.aligned-mark{display:block;aspect-ratio:var(--ratio);overflow:hidden}
+.aligned-mark img{display:block;position:absolute;inset:0;width:100%;height:100%}
+.garment:not(.loaded)>.aligned-mark{visibility:hidden}
+.piece #image .aligned-mark.detail{position:relative;width:calc(100% * (var(--ratio)));height:auto}
