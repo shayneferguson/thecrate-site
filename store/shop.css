@@ -394,3 +394,34 @@ h1 br{display:none}h1::first-letter{letter-spacing:-.07em}
  transform-origin:56% 41%;
  transform:translate(-2.4%,3.2%) rotate(-1.5deg) scale(.95,.97);
 }
+
+.hero[data-look=street]{
+ height:auto;min-height:0;max-height:none;aspect-ratio:1456/816;background:#111;
+}
+.hero[data-look=street] .scene,.streetpic,.streetpic img{
+ position:absolute;inset:0;width:100%;height:100%;display:block;
+}
+.hero[data-look=street] .scene{padding:0;transform:none}
+.streetpic img{object-fit:cover}
+.hero[data-look=street]:after{inset:0;content:"";position:absolute;pointer-events:none;background:linear-gradient(0deg,#000d,transparent 31%)}
+.hero[data-look=street] .copy{
+ display:flex;align-items:center;gap:2.4vw;top:auto;left:var(--pad);bottom:3%;transform:none;color:white
+}
+.hero[data-look=street] h1{line-height:1;letter-spacing:-.077em;font-size:8.6vw;margin:0 0 0 -.05em}
+.hero[data-look=street] h1 br{display:none}
+.hero[data-look=street] .cta{margin:1vw 0 0;min-height:44px}
+.hero[data-look=street] #featured{display:none}
+.hero[data-look=street] .controls{right:var(--pad);bottom:6%;gap:1vw;color:white}
+@media(max-width:800px){
+ .hero[data-look=street]{aspect-ratio:2/3}
+ .hero[data-look=street] .copy{display:block;bottom:4.4%}
+ .hero[data-look=street] h1{font-size:18vw}
+ .hero[data-look=street] .cta{margin:3vw 0 0;font-size:14px;padding:0 14px;gap:12px}
+ .hero[data-look=street] .controls{right:2vw;bottom:4.4%;height:44px;gap:0}
+ .hero[data-look=street]:after{background:linear-gradient(0deg,#000e,transparent 35%)}
+}
+@media(max-width:375px){
+ .hero[data-look=street] .copy,.hero[data-look=street] .controls{bottom:3%}
+ .hero[data-look=street] h1{font-size:16vw}
+ .hero[data-look=street] .cta{font-size:13px;padding:0 10px}
+}

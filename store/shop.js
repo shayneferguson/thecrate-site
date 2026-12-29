@@ -121,7 +121,16 @@ const studio=[
  {p:items[0],t:'hoodie',src:'fit',alt:'Dirty drums. hoodie with army green cargos, grey beanie and black skate shoes'},
  {p:items[1],t:'hoodie',src:'second',alt:'Instrumentalist. hoodie with olive fatigue pants'}
 ];
+function streetPhoto(name){
+ return '<picture class="streetpic"><source media="(max-width:800px)" srcset="'+asset(name+'-E2')+'"><img alt="" fetchpriority="high" src="'+asset(name+'-D0')+'"></picture>';
+}
+function shopTees(){
+ collection('tee');
+ $('#collection').scrollIntoView();
+ $('#collection [data-filter=tee]').focus({preventScroll:true});
+}
 const looks=[
+ ['street','tee'],
  ['dirty','hoodie'],['instrumentalist','hoodie'],['beats','tee'],
  ['samplist','tee'],['bars','hoodie'],['sweet','hoodie'],
  ['rhymes','tee'],['mean','hoodie'],['samples','hoodie']
@@ -130,13 +139,20 @@ const scene=$('.scene');
 let current=0;
 function display(i){
  current=(i+looks.length)%looks.length;
- const [id,t]=looks[current],p=find(id),frame=id==='dirty'?'B1':'Campaign';
+ const [id,t]=looks[current];
  $('.hero').dataset.look=id;
+ $('#index').textContent=String(current+1).padStart(2,'0')+'  /  '+String(looks.length).padStart(2,'0');
+ if(id==='street'){
+  scene.innerHTML=streetPhoto('street')+streetPhoto('type');
+  scene.setAttribute('aria-label','Shop Rhythm Research T-shirts from the downtown group portrait');
+  scene.onclick=shopTees;
+  return;
+ }
+ const p=find(id),frame=id==='dirty'?'B1':'Campaign';
  scene.innerHTML=portrait(p,t);
  scene.setAttribute('aria-label','View '+p.title+' '+kind(t));
  $('#featured').innerHTML='<span class="row">'+p.title+icon('arrow')+'</span><span>'+kind(t)+'</span>';
  scene.onclick=$('#featured').onclick=()=>product(p,t,frame);
- $('#index').textContent=String(current+1).padStart(2,'0')+'  /  '+String(looks.length).padStart(2,'0');
 }
 display(0);
 $('#prev').onclick=()=>display(current-1);
