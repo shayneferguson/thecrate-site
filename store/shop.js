@@ -93,9 +93,26 @@ function collection(filter){
  $('#announce').textContent=document.querySelectorAll('.product').length+' garments';
 }
 // Approved portraits include the print and its fabric shading in a single frame.
+const placementPhotos=new Set([
+ 'campaign-80/boom-bap-black-hoodie',
+ 'campaign-80/loop-junkie-black-tee',
+ 'campaign-80/lyricist-black-hoodie',
+ 'campaign-80/lyricist-black-tee',
+ 'campaign-80/mean-black-hoodie',
+ 'campaign-80/mean-black-tee',
+ 'campaign-80/mean-heather-hoodie',
+ 'campaign-80/mean-heather-tee',
+ 'campaign-80/record-collector-heather-hoodie',
+ 'campaign-80/soul-brother-black-hoodie',
+ 'campaign-80/soul-sister-black-hoodie',
+ 'campaign-80/sweet-black-hoodie',
+ 'campaign-80/sweet-black-tee',
+ 'campaign-80/sweet-heather-hoodie',
+ 'campaign-80/sweet-heather-tee',
+]);
 function portrait(p,t){
  const file='campaign-80/'+p.id+(isGrey(t)?'-heather':'-black')+(isHood(t)?'-hoodie':'-tee');
- const version=file==='campaign-80/soul-brother-black-tee'?'soul01':'rrtight04';
+ const version=placementPhotos.has(file)?'placement01':file==='campaign-80/soul-brother-black-tee'?'soul01':'rrtight04';
  return '<span class="shot"><img loading="lazy" alt="'+escapeText(p.title+' '+garmentName(t))+'" src="'+asset(file)+'?v='+version+'"></span>';
 }
 
