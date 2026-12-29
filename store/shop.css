@@ -27,6 +27,7 @@ label{display:block;margin-top:20px;font-weight:600}.step{gap:5px}.step button{w
 header{height:var(--bar);background:var(--studio);border:0}
 header:has(+ main [data-look=second]){background:var(--alt)}
 .mark{letter-spacing:-.065em;font-size:19px;font-weight:800}
+header .mark{display:flex;align-items:center;min-height:44px;font-size:clamp(24px,2.1vw,36px);letter-spacing:-.075em;line-height:1;white-space:nowrap}
 nav,header button{font-size:14px;letter-spacing:-.02em;font-weight:500}
 #bag svg{width:19px}
 h1,h2,h3{line-height:1;letter-spacing:-.055em}
@@ -203,7 +204,7 @@ h1 br{display:none}h1::first-letter{letter-spacing:-.07em}
 :root{--bar:60px}
 .hero{height:clamp(490px,100svh - var(--bar),169vw)}
 .hero .copy{bottom:clamp(83px,12.6%,110px)}
-.hero h1{font-size:min(20.7vw,16svh);line-height:.94;letter-spacing:-.076em}
+.hero h1{font-size:10.35vw;line-height:.94;letter-spacing:-.076em}
 .hero .cta{font-size:15px;min-height:46px;padding:0 16px;gap:24px;margin-top:16px}
 #featured,.controls{bottom:10px;height:48px}
 #featured{display:flex;justify-content:flex-start;gap:5px;width:53%;font-size:14px;letter-spacing:-.03em}
@@ -382,11 +383,11 @@ h1 br{display:none}h1::first-letter{letter-spacing:-.07em}
  .hero[data-look=dirty]{--focus:20%}
  .hero[data-look=instrumentalist]{--focus:19%}
  .hero .copy{left:4vw}
- .hero h1{font-size:9vw}
+ .hero h1{font-size:6.1vw;line-height:.9}
 }
 @media(max-width:740px){
  .hero[data-look=sweet] .copy{bottom:74px}
- .hero[data-look=sweet] h1{font-size:min(15vw,10svh)}
+ .hero[data-look=sweet] h1{font-size:10.35vw}
  .hero[data-look=sweet] .cta{margin-top:6px;min-height:44px}
 }
 
@@ -408,7 +409,7 @@ h1 br{display:none}h1::first-letter{letter-spacing:-.07em}
 .hero[data-look=street] .copy{
  display:flex;align-items:center;gap:2.4vw;top:auto;left:var(--pad);bottom:3%;transform:none;color:white
 }
-.hero[data-look=street] h1{line-height:1;letter-spacing:-.077em;font-size:8.6vw;margin:0 0 0 -.05em}
+.hero[data-look=street] h1{line-height:1;letter-spacing:-.077em;font-size:5.15vw;white-space:nowrap;margin:0 0 0 -.05em}
 .hero[data-look=street] h1 br{display:none}
 .hero[data-look=street] .cta{margin:1vw 0 0;min-height:44px}
 .hero[data-look=street] #featured{display:none}
@@ -416,14 +417,14 @@ h1 br{display:none}h1::first-letter{letter-spacing:-.07em}
 @media(max-width:800px){
  .hero[data-look=street]{aspect-ratio:2/3}
  .hero[data-look=street] .copy{display:block;bottom:4.4%}
- .hero[data-look=street] h1{font-size:18vw}
+ .hero[data-look=street] h1{font-size:10.35vw}
  .hero[data-look=street] .cta{margin:3vw 0 0;font-size:14px;padding:0 14px;gap:12px}
  .hero[data-look=street] .controls{right:2vw;bottom:4.4%;height:44px;gap:0}
  .hero[data-look=street]:after{background:linear-gradient(0deg,#000e,transparent 35%)}
 }
 @media(max-width:375px){
  .hero[data-look=street] .copy,.hero[data-look=street] .controls{bottom:3%}
- .hero[data-look=street] h1{font-size:16vw}
+ .hero[data-look=street] h1{font-size:10.35vw}
  .hero[data-look=street] .cta{font-size:13px;padding:0 10px}
 }
 
