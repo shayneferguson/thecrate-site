@@ -122,7 +122,7 @@ const studio=[
  {p:items[1],t:'hoodie',src:'second',alt:'Instrumentalist. hoodie with olive fatigue pants'}
 ];
 function streetPhoto(name){
- return '<picture class="streetpic"><source media="(max-width:800px)" srcset="'+asset(name+'-E2')+'"><img alt="" fetchpriority="high" src="'+asset(name+'-D0')+'"></picture>';
+ return '<picture class="streetpic"><source media="(max-width:800px)" srcset="'+asset(name+'-H3')+'"><img alt="" fetchpriority="high" src="'+asset(name+'-N0')+'"></picture>';
 }
 function shopTees(){
  collection('tee');
