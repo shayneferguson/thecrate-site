@@ -426,3 +426,8 @@ h1 br{display:none}h1::first-letter{letter-spacing:-.07em}
  .hero[data-look=street] h1{font-size:16vw}
  .hero[data-look=street] .cta{font-size:13px;padding:0 10px}
 }
+
+/* Static reveal. Reserve the full frame while the layered photo loads. */
+.scene:not(.loaded) > .streetpic img,
+.shot:not(.loaded) > img,
+.garment:not(.loaded) > img {visibility:hidden}

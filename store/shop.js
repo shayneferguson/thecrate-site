@@ -2,6 +2,20 @@
 const $=s=>document.querySelector(s);
 const asset=name=>'store/assets/'+name+'.webp'+(name.startsWith('ink-')?'?v=motion1':'');
 const email='rhythmresearch028@gmail.com';
+// Keep each print and its underlying photograph in the same paint.
+function revealPair(event){
+ const img=event.target;
+ if(!(img instanceof HTMLImageElement))return;
+ const pair=img.closest('.streetpic')?img.closest('.scene'):img.closest('.shot,.garment');
+ if(!pair || pair.classList.contains('loaded'))return;
+ const [photo,print]=pair.querySelectorAll('img');
+ if(!photo?.complete || (print && !print.complete))return;
+ if(!photo.naturalWidth)return;
+ if(print && !print.naturalWidth)print.hidden=true;
+ pair.classList.add('loaded');
+}
+document.addEventListener('load',revealPair,true);
+document.addEventListener('error',revealPair,true);
 const originals=[
  ['dirty','Dirty drums.',10.5],['instrumentalist','Instrumentalist.',13.5],['bars','Bars.',9.5],
  ['beats','Beats.',10.5],['rhymes','Rhymes.',12.5],['samplist','Samplist.',12.5],
@@ -85,7 +99,7 @@ const shots={
 "record-collector":{"tee":["02U2", 113, 126, 59, 10, -5, 1, 1, 196],"hoodie":["02Q0",111,193,78,-3,0,1,1,192]},
 "crate-digger":{"tee":["02R2",113,125,74,-13,24,1,1,197],"hoodie":["02M1",118,176,64,-4,3,1,1,200]},
 "loop-junkie":{"tee":["02L3",104,177,74,0,-4,1,1.03,206],"hoodie":["02N2",113,164,65,-5,4,1,1.02,197]},
-"dusty-fingers":{"tee":["02E0", 118, 115, 55, -9, 13, 1, 1.02, 188],"hoodie":["02M3",115,168,59,-5,4,1,1.02,193]},
+"dusty-fingers":{"tee":["02E0", 118, 115, 55, -9, 13, 1, 1.02, 188],"hoodie":["02W3", 108.0, 161.0, 68.0, -3.0, 3.0, 1.2, 1.015, 195.0]},
 "breakbeat":{"tee":["02T0",119,149,61,-3,-3,1,1,186],"hoodie":["02Q2",112,151,88,2,-2,1,1,191]},
 "soul-brother":{"tee":["02R0",111,140,76,-5,4,1,1,201],"hoodie":["02N1",107,174,67,-4,4,1,1,188]},
 "soul-sister":{"tee":["02O3",97,150,72,-5,0,2,1,206],"hoodie":["02S0",111,202,72,-4,4,1,1,198]}
@@ -105,11 +119,10 @@ function portrait(p,t){
  const [f,x]=shots[p.id][t];
  // Follow the torso in the original 210 x 315 campaign frame.
  const [dx,dy]=({A2:[1,4],C2:[0,7],E2:[1,6],E3:[2,8],J1:[0,5],K1:[0,6],I1:[0,4],K3:[0,4]})[f]||[0,0];
- const art=x?'<img class="ink" style="translate:'+dx/210*100+'% '+dy/315*100+'%" alt="" src="'+asset('ink-'+f)+'">':'';
- return '<span class="shot'+(f==='A1'||f==='A2'?' studio-crop':'')+'"><img alt="" src="'+asset(x?'look-'+f:f)+'">'+art+'</span>';
+ const art=x?'<img loading="lazy" class="ink" style="translate:'+dx/210*100+'% '+dy/315*100+'%" alt="" src="'+asset('ink-'+f)+'">':'';
+ return '<span class="shot'+(f==='A1'||f==='A2'?' studio-crop':'')+'"><img loading="lazy" alt="" src="'+asset(x?'look-'+f:f)+'">'+art+'</span>';
 }
 
-collection('all');
 document.addEventListener('click',e=>{
  const target=e.target.closest('[data-filter],[data-id],[data-info]');
  if(!target)return;
@@ -138,6 +151,7 @@ const looks=[
 const scene=$('.scene');
 let current=0;
 function display(i){
+ scene.classList.remove("loaded");
  current=(i+looks.length)%looks.length;
  const [id,t]=looks[current];
  $('.hero').dataset.look=id;
@@ -155,6 +169,8 @@ function display(i){
  scene.onclick=$('#featured').onclick=()=>product(p,t,frame);
 }
 display(0);
+collection('all');
+matchMedia('(max-width:800px)').addEventListener('change',()=>{if(current===0)display(0)});
 $('#prev').onclick=()=>display(current-1);
 $('#next').onclick=()=>display(current+1);
 let start;
