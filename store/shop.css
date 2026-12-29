@@ -388,3 +388,9 @@ h1 br{display:none}h1::first-letter{letter-spacing:-.07em}
  .hero[data-look=sweet] h1{font-size:min(15vw,10svh)}
  .hero[data-look=sweet] .cta{margin-top:6px;min-height:44px}
 }
+
+/* Dusty Fingers tee campaign placement */
+.shot .ink[src*="ink-02E0."]{
+ transform-origin:56% 41%;
+ transform:translate(-2.4%,3.2%) rotate(-1.5deg) scale(.95,.97);
+}
