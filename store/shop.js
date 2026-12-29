@@ -112,7 +112,7 @@ const placementPhotos=new Set([
 ]);
 function portrait(p,t){
  const file='campaign-80/'+p.id+(isGrey(t)?'-heather':'-black')+(isHood(t)?'-hoodie':'-tee');
- const version=placementPhotos.has(file)?'placement01':file==='campaign-80/soul-brother-black-tee'?'soul01':'rrtight04';
+ const version=file==='campaign-80/record-collector-black-tee'?'sleeves01':placementPhotos.has(file)?'placement01':file==='campaign-80/soul-brother-black-tee'?'soul01':'rrtight04';
  return '<span class="shot"><img loading="lazy" alt="'+escapeText(p.title+' '+garmentName(t))+'" src="'+asset(file)+'?v='+version+'"></span>';
 }
 
@@ -137,9 +137,11 @@ function shopTees(){
 }
 const looks=[
  ['street','tee'],
- ['dirty','hoodie'],['instrumentalist','hoodie'],['beats','tee'],
+ ['boom-bap','heather-hoodie'],['dirty','hoodie'],['instrumentalist','hoodie'],
+ ['dusty-fingers','heather'],['beats','tee'],
  ['samplist','tee'],['bars','hoodie'],['sweet','hoodie'],
- ['rhymes','tee'],['mean','hoodie'],['samples','hoodie']
+ ['soul-sister','heather-hoodie'],['rhymes','tee'],['mean','hoodie'],
+ ['breakbeat','heather'],['samples','hoodie']
 ];
 const scene=$('.scene');
 let current=0;
@@ -157,8 +159,8 @@ function display(i){
  }
  const p=find(id),frame='Campaign';
  scene.innerHTML=portrait(p,t);
- scene.setAttribute('aria-label','View '+p.title+' '+kind(t));
- $('#featured').innerHTML='<span class="row">'+p.title+icon('arrow')+'</span><span>'+kind(t)+'</span>';
+ scene.setAttribute('aria-label','View '+p.title+' '+garmentName(t));
+ $('#featured').innerHTML='<span class="row">'+p.title+icon('arrow')+'</span><span>'+(isGrey(t)?garmentName(t):kind(t))+'</span>';
  scene.onclick=$('#featured').onclick=()=>product(p,t,frame);
 }
 display(0);

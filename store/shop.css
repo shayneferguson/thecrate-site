@@ -445,3 +445,16 @@ h1 br{display:none}h1::first-letter{letter-spacing:-.07em}
 }
 @media(min-width:741px) and (max-width:800px){.hero{aspect-ratio:4/5}}
 @media(min-width:801px){.hero{height:clamp(440px,calc(100svh - var(--bar)),65vw);aspect-ratio:auto}}
+
+#looks button[data-id="record-collector"][data-type="tee"] .shot img{transform:scale(1.02)}
+@media(max-width:740px){
+ #looks button[data-id="record-collector"][data-type="tee"] .shot{aspect-ratio:2/3;overflow:hidden}
+}
+@media(max-width:740px){
+ .hero[data-look=dusty-fingers] .scene>.shot{top:calc(38% - 7vw);mask-image:linear-gradient(black 83%,transparent)}
+ .hero[data-look=breakbeat] .scene>.shot{top:calc(38% + 2vw)}
+}
+@media(min-width:741px){
+ .hero:is([data-look=boom-bap],[data-look=soul-sister],[data-look=breakbeat]) .scene{--focus:19%}
+ .hero[data-look=dusty-fingers] .scene{--focus:26%}
+}
