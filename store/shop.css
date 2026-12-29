@@ -432,3 +432,21 @@ h1 br{display:none}h1::first-letter{letter-spacing:-.07em}
 .scene:not(.loaded) > .streetpic img,
 .shot:not(.loaded) > img,
 .garment:not(.loaded) > img {visibility:hidden}
+
+.photo.heather .blank{filter:none}
+.photo.heather .garment .print{left:51.8%}
+#image.heather-view:has(.detail){background:#bcbcbc}
+
+#panel #colours .sizes{grid-template-columns:1fr 1fr}
+[data-colour]::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid #888;margin-right:8px;vertical-align:-1px;background:#131313}
+[data-colour="heather"]::before{background:#b6b6b6}
+.jump span{margin-right:.25em}
+
+.fabric{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:multiply}
+.scene:not(.loaded) .fabric{visibility:hidden}
+@media(max-width:800px){.fabric+.fabric{display:none}}
+@media(min-width:801px){.fabric:first-of-type{display:none}}
+@media(max-width:355px){#colours button{font-size:14px;padding-inline:2px}}
+.fabric path{stroke:none;filter:blur(1.25px)}
+
+.photo.heather-hoodie .blank{filter:none}
