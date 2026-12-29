@@ -450,3 +450,5 @@ h1 br{display:none}h1::first-letter{letter-spacing:-.07em}
 .fabric path{stroke:none;filter:blur(1.25px)}
 
 .photo.heather-hoodie .blank{filter:none}
+
+#image .shot:has(img[src*="campaign-80/"]){aspect-ratio:2/3}
