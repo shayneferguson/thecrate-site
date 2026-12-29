@@ -182,7 +182,8 @@ h1 br{display:none}h1::first-letter{letter-spacing:-.07em}
 :is(#switchView,#newView) svg{width:19px;height:19px}
 :is(#grid,#new-grid) .product{align-self:start}
 :is(#grid,#new-grid) .photo,#image:has(.photo),#image .photo{background:#efede9}
-.photo .blank{mix-blend-mode:multiply}
+/* Convert the light studio backdrop to alpha before compositing the separate print. */
+.photo .blank{filter:url(#garment-alpha)}
 .photo .garment{inset:8%}
 :is(#grid,#new-grid) .photo{aspect-ratio:4/5}
 :is(#grid,#new-grid) .garment{inset:0 6%;height:auto;aspect-ratio:1;margin:auto}
@@ -223,7 +224,7 @@ h1 br{display:none}h1::first-letter{letter-spacing:-.07em}
 #views{font-size:14px;column-gap:13px}
 }
 @media(max-width:360px){:is(#switchView,#newView){font-size:13px;gap:3px}#featured{gap:3px}.controls{right:0}#featured svg{width:14px}}
-.photo .blank{filter:grayscale(1) brightness(1.11) contrast(1.09)} .photo .garment{background:#efede9}
+
 .photo .garment .print{top:var(--print-top)}
 
 /* Collection 01 */
