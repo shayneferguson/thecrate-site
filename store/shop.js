@@ -95,7 +95,8 @@ function collection(filter){
 // Approved portraits include the print and its fabric shading in a single frame.
 function portrait(p,t){
  const file='campaign-80/'+p.id+(isGrey(t)?'-heather':'-black')+(isHood(t)?'-hoodie':'-tee');
- return '<span class="shot"><img loading="lazy" alt="'+escapeText(p.title+' '+garmentName(t))+'" src="'+asset(file)+'?v=rrtight04"></span>';
+ const version=file==='campaign-80/soul-brother-black-tee'?'soul01':'rrtight04';
+ return '<span class="shot"><img loading="lazy" alt="'+escapeText(p.title+' '+garmentName(t))+'" src="'+asset(file)+'?v='+version+'"></span>';
 }
 
 document.addEventListener('click',e=>{
