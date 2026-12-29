@@ -386,9 +386,6 @@ h1 br{display:none}h1::first-letter{letter-spacing:-.07em}
  .hero h1{font-size:6.1vw;line-height:.9}
 }
 @media(max-width:740px){
- .hero[data-look=sweet] .copy{bottom:74px}
- .hero[data-look=sweet] h1{font-size:10.35vw}
- .hero[data-look=sweet] .cta{margin-top:6px;min-height:44px}
 }
 
 /* Dusty Fingers tee campaign placement */
@@ -397,36 +394,11 @@ h1 br{display:none}h1::first-letter{letter-spacing:-.07em}
  transform:translate(-2.4%,3.2%) rotate(-1.5deg) scale(.95,.97);
 }
 
-.hero[data-look=street]{
- height:auto;min-height:0;max-height:none;aspect-ratio:1456/816;background:#111;
-}
 .hero[data-look=street] .scene,.streetpic,.streetpic img{
  position:absolute;inset:0;width:100%;height:100%;display:block;
 }
 .hero[data-look=street] .scene{padding:0;transform:none}
 .streetpic img{object-fit:cover}
-.hero[data-look=street]:after{inset:0;content:"";position:absolute;pointer-events:none;background:linear-gradient(0deg,#000d,transparent 31%)}
-.hero[data-look=street] .copy{
- display:flex;align-items:center;gap:2.4vw;top:auto;left:var(--pad);bottom:3%;transform:none;color:white
-}
-.hero[data-look=street] h1{line-height:1;letter-spacing:-.077em;font-size:5.15vw;white-space:nowrap;margin:0 0 0 -.05em}
-.hero[data-look=street] h1 br{display:none}
-.hero[data-look=street] .cta{margin:1vw 0 0;min-height:44px}
-.hero[data-look=street] #featured{display:none}
-.hero[data-look=street] .controls{right:var(--pad);bottom:6%;gap:1vw;color:white}
-@media(max-width:800px){
- .hero[data-look=street]{aspect-ratio:2/3}
- .hero[data-look=street] .copy{display:block;bottom:4.4%}
- .hero[data-look=street] h1{font-size:10.35vw}
- .hero[data-look=street] .cta{margin:3vw 0 0;font-size:14px;padding:0 14px;gap:12px}
- .hero[data-look=street] .controls{right:2vw;bottom:4.4%;height:44px;gap:0}
- .hero[data-look=street]:after{background:linear-gradient(0deg,#000e,transparent 35%)}
-}
-@media(max-width:375px){
- .hero[data-look=street] .copy,.hero[data-look=street] .controls{bottom:3%}
- .hero[data-look=street] h1{font-size:10.35vw}
- .hero[data-look=street] .cta{font-size:13px;padding:0 10px}
-}
 
 /* Static reveal. Reserve the full frame while the layered photo loads. */
 .scene:not(.loaded) > .streetpic img,
@@ -452,26 +424,24 @@ h1 br{display:none}h1::first-letter{letter-spacing:-.07em}
 .photo.heather-hoodie .blank{filter:none}
 
 #image .shot:has(img[src*="campaign-80/"]){aspect-ratio:2/3}
-.hero[data-look=street] .copy{bottom:6%}
-.hero[data-look=street] .cta{margin:0}
-@media(max-width:800px){
-.hero[data-look=street] .copy{bottom:4.4%}
-.hero[data-look=street] h1{font-size:11.6vw;letter-spacing:-.077em}
-.hero[data-look=street] .cta{margin:3.1vw 0 0}
+
+/* The campaign headline stays put as the photo changes. */
+.hero[data-look=street] #featured{display:none}
+.hero .copy{top:auto;transform:none;left:var(--pad);bottom:clamp(83px,12.6%,110px)}
+.hero h1{white-space:nowrap;line-height:.94;letter-spacing:-.076em}
+.hero .copy .cta{margin-top:16px;min-height:44px}
+@media(max-width:740px){
+ .hero h1{font-size:10.35vw}
+ .hero[data-look=sweet] .scene>.shot{top:calc(35% - 22px)}
+ .hero[data-look=street]:after{inset:45% 0 0;background:linear-gradient(transparent,#000d 85%)}
 }
-@media(max-width:375px){.hero[data-look=street] .copy{bottom:3%}}
-@media(max-width:800px){
-.hero[data-look=street]:after{background:linear-gradient(0deg,#000b,transparent 16%)}
-.hero[data-look=street] .copy{top:5%;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;pointer-events:none}
-.hero[data-look=street] h1{font-size:16vw;line-height:.89;white-space:normal;width:74vw}
-.hero[data-look=street] .cta{pointer-events:auto}
+@media(min-width:741px){
+ .hero{height:auto;min-height:0;max-height:none;aspect-ratio:100/65}
+ .hero .copy{bottom:calc(4% + 68px)}
+ .hero h1{font-size:5.15vw}
+ .hero .copy .cta{margin-top:calc(1vw + 10px)}
+ .hero:after{background:linear-gradient(30deg,#000c,transparent 54%),linear-gradient(0deg,#0008,transparent 22%)}
+ #featured{width:40vw;left:var(--pad)}
 }
-[data-shoot=crates] .hero[data-look=street]:after{background:linear-gradient(180deg,#000a,transparent 24%),linear-gradient(0deg,#000b,transparent 18%)}
-@media(max-width:800px){
-[data-shoot=crates] .hero[data-look=street] h1{font-size:14.4vw}
-[data-shoot=crates] .hero[data-look=street]:after{background:linear-gradient(180deg,#000c,transparent 36%),linear-gradient(0deg,#000c,transparent 20%)}
-}
-@media(min-width:801px){
-[data-shoot=crates] .hero[data-look=street] .copy{top:4%;bottom:5%;align-items:flex-start;flex-direction:column;justify-content:space-between;pointer-events:none}
-[data-shoot=crates] .hero[data-look=street] .cta{pointer-events:auto}
-}
+@media(min-width:741px) and (max-width:800px){.hero{aspect-ratio:4/5}}
+@media(min-width:801px){.hero{height:clamp(440px,calc(100svh - var(--bar)),65vw);aspect-ratio:auto}}
