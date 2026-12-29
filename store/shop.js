@@ -150,7 +150,7 @@ function display(i){
  $('.hero').dataset.look=id;
  $('#index').textContent=String(current+1).padStart(2,'0')+'  /  '+String(looks.length).padStart(2,'0');
  if(id==='street'){
-  scene.innerHTML=streetPhoto(document.body.dataset.shoot);
+  scene.innerHTML=streetPhoto(document.body.dataset.hero || document.body.dataset.shoot);
   scene.setAttribute('aria-label','Shop Rhythm Research T-shirts from Find your people.');
   scene.onclick=shopTees;
   return;
