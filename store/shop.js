@@ -241,8 +241,32 @@ function showBook(edition){
 }
 document.querySelectorAll('[data-edition]').forEach(b=>b.onclick=()=>showBook(b.dataset.edition));
 showBook('02');
-dialog.addEventListener('click',e=>{if(e.target.closest('a[href="#lookbook"]'))dialog.close()});
-$('#menu').onclick=()=>show('The Crate.', '<div class="menu">'+$('nav').innerHTML+'</div>');
+const menuButton=$('#menu'), menuIcon=menuButton.innerHTML;
+const links=$('header nav').cloneNode(true);
+links.id='mobileLinks';
+links.className='menu';
+links.hidden=true;
+menuButton.after(links);
+function setMenu(open){
+ links.hidden=!open;
+ menuButton.setAttribute('aria-expanded',String(open));
+ menuButton.setAttribute('aria-label',open?'Close menu':'Open menu');
+ menuButton.innerHTML=open?icon('close'):menuIcon;
+}
+menuButton.onclick=()=>setMenu(links.hidden);
+document.addEventListener('click',e=>{
+ if(!links.hidden&&!menuButton.contains(e.target))setMenu(false);
+},true);
+document.addEventListener('keydown',e=>{
+ if(!links.hidden&&e.key==='Escape'){
+  setMenu(false);
+  menuButton.focus({preventScroll:true});
+ }
+});
+document.addEventListener('focusin',e=>{
+ if(!links.hidden&&!links.contains(e.target)&&!menuButton.contains(e.target))setMenu(false);
+});
+matchMedia('(max-width:740px)').addEventListener('change',()=>setMenu(false));
 function info(){
  show('How to order','<h3>Choose your piece.</h3><p>Choose a design, garment, colour and preferred size. You can request a different size using Other.</p><h3>Send your request.</h3><p>Review your bag, then open the email draft and press Send in your email app. You can also copy the request into a new email.</p><h3>Confirm before paying.</h3><p>Rhythm Research will reply with availability, pricing and delivery options. Sending a request doesn’t place a paid order.</p><a class="address" href="mailto:'+email+'">'+email+'</a><a class="cta" href="#collection" data-filter="all">Shop the collection '+icon('arrow')+'</a>');
 }

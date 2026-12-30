@@ -504,3 +504,30 @@ h1 br{display:none}h1::first-letter{letter-spacing:-.07em}
  .filters [data-filter=all]{min-width:30px}
  #panel .sizes[aria-label="Garment"] button{padding:0 2px;font-size:clamp(13px,3.7vw,15px)}
 }
+
+/* Keep the masthead in place while navigation opens beneath it. */
+#mobileLinks{display:none}
+#menu{-webkit-tap-highlight-color:transparent}
+#menu svg{display:block;margin:auto}
+@media(max-width:740px){
+ header:has(#menu[aria-expanded=true]){z-index:4}
+ #mobileLinks:not([hidden]){
+  display:block;position:absolute;top:100%;left:0;width:100%;transform:none;
+  max-height:calc(100dvh - var(--bar));overflow:auto;padding:8px var(--pad) 14px;
+  border-top:1px solid rgb(19 18 17 / 19%)
+ }
+ #mobileLinks :is(a,button){font-size:24px;line-height:46px;letter-spacing:-.045em}
+ html:has(#menu[aria-expanded=true]){overflow:hidden}
+ body:has(#menu[aria-expanded=true])::after{content:"";position:fixed;inset:0;background:rgb(0 0 0 / 9%);z-index:3}
+}
+body>header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+body>header::before,#mobileLinks:not([hidden]){
+ background:rgb(250 249 246 / 82%);
+ -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+ body>header::before,#mobileLinks:not([hidden]){background:var(--black);-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+
+html{scroll-padding-top:var(--bar)}
+body>header{position:sticky;top:0;z-index:4;background:transparent}
