@@ -120,9 +120,16 @@ const placementPhotos=new Set([
  'campaign-80/sweet-heather-hoodie',
  'campaign-80/sweet-heather-tee',
 ]);
+const scalePhotos=new Set([
+ 'campaign-80/beats-black-hoodie',
+ 'campaign-80/boom-bap-black-tee',
+ 'campaign-80/dusty-fingers-heather-tee',
+ 'campaign-80/instrumentalist-heather-tee',
+ 'campaign-80/rhymes-black-tee'
+]);
 function portrait(p,t){
  const file='campaign-80/'+p.id+(isGrey(t)?'-heather':'-black')+(isHood(t)?'-hoodie':'-tee');
- const version=file==='campaign-80/record-collector-black-tee'?'sleeves01':placementPhotos.has(file)?'placement01':file==='campaign-80/soul-brother-black-tee'?'soul01':'rrtight04';
+ const version=scalePhotos.has(file)?'scale01':file==='campaign-80/record-collector-black-tee'?'sleeves01':placementPhotos.has(file)?'placement01':file==='campaign-80/soul-brother-black-tee'?'soul01':'rrtight04';
  return '<span class="shot"><img loading="lazy" alt="'+escapeText(p.title+' '+garmentName(t))+'" src="'+asset(file)+'?v='+version+'"></span>';
 }
 
