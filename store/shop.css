@@ -12,7 +12,7 @@ nav{gap:3vw;position:absolute;left:50%;transform:translateX(-50%);white-space:no
 .blank{width:100%;height:100%;object-fit:contain;display:block}.print{position:absolute;left:52.31%;top:29.43%;transform:translateX(-50%);width:var(--width);height:auto}.hoodie .print{left:50%;top:29.2%}
 .product .row{margin-top:15px;gap:10px;align-items:flex-start}.name{font-size:clamp(21px,1.85vw,36px);letter-spacing:-.04em;line-height:1.05}.meta,small{display:block;color:var(--muted);font-size:15px;margin-top:5px}.product svg{width:20px}
 footer{border-top:1px solid var(--line);min-height:126px;gap:16px;font-size:14px;flex-wrap:wrap}
-body:has(dialog[open]){overflow:hidden}dialog{margin:0 0 0 auto;width:min(100%,510px);height:100%;max-height:100%;max-width:100%;padding:0 28px 40px;border:0;color:inherit;background:var(--black);overscroll-behavior:contain}dialog::backdrop{background:#000a}.bar{position:sticky;top:0;background:var(--black);z-index:2;padding:16px 0;border-bottom:1px solid var(--line);margin-bottom:22px;gap:10px}.bar h2{font-size:30px}.bar button,#menu{width:44px}#dismiss{flex:none;margin-right:-10px}#panel>.photo{width:min(100%,40vh);margin:auto}dialog p{margin:14px 0;color:var(--muted)}dialog h3{font-size:22px;margin-top:26px}dialog .cta{width:100%;margin-top:18px}
+body:has(dialog[open]){overflow:hidden}dialog{margin:0 0 0 auto;width:min(100%,510px);height:100%;max-height:100%;max-width:100%;--inset:28px;padding:0 var(--inset) 40px;border:0;color:inherit;background:var(--black);overscroll-behavior:contain}dialog::backdrop{background:#000a}.bar{position:sticky;top:0;background:var(--black);z-index:2;margin-inline:calc(-1 * var(--inset));padding:16px var(--inset);border-bottom:1px solid var(--line);margin-bottom:22px;gap:10px}.bar h2{font-size:30px}.bar button,#menu{width:44px}#dismiss{flex:none;margin-right:-10px}#panel>.photo{width:min(100%,40vh);margin:auto}dialog p{margin:14px 0;color:var(--muted)}dialog h3{font-size:22px;margin-top:26px}dialog .cta{width:100%;margin-top:18px}
 .sizes{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.sizes button,.step{border:1px solid #777;min-width:48px}.sizes button{flex:1;padding:0 8px}.sizes button[aria-pressed=true]{background:var(--ink);color:var(--black)}input,textarea{color:var(--ink);padding:12px;background:var(--black);border:1px solid #777;width:100%;margin-top:8px;caret-color:var(--ink);border-radius:0}
 label{display:block;margin-top:20px;font-weight:600}.step{gap:5px}.step button{width:44px;font-size:21px}.step output{min-width:24px;text-align:center}.line{display:grid;grid-template-columns:28% 1fr;gap:16px;border-bottom:1px solid var(--line);padding:18px 0}.line h3{margin:0;font-size:20px}.line .row{margin-top:12px;gap:6px;flex-wrap:wrap}.under{text-decoration:underline;text-underline-offset:4px;font-size:14px}textarea{resize:vertical}.address{color:var(--ink);overflow-wrap:anywhere}.menu a,.menu button{display:block;font-size:26px;line-height:2;font-weight:bold}.notice{color:var(--ink)}
 [hidden]{display:none!important}.line small{overflow-wrap:anywhere}.step{margin:5px 0}.step button{flex:none}
@@ -104,7 +104,7 @@ h1{font-size:14vw}
 .product svg{width:14px;height:17px}
 .meta{font-size:13px}
 footer{padding-block:28px;flex-direction:column;align-items:flex-start;gap:3px}
-dialog{padding-inline:16px}
+dialog{--inset:16px}
 .bar h2{font-size:24px}
 .piece #panel,#looks{display:block}
 .piece{height:100%}
@@ -168,7 +168,7 @@ h1 br{display:none}h1::first-letter{letter-spacing:-.07em}
 }
 @media(max-width:740px){
  .piece .bar{margin-bottom:0}
- .piece .gallery{margin-inline:-16px}
+ .piece .gallery{margin-inline:calc(-1 * var(--inset))}
  .piece #views{padding-inline:12px}
 }
 #views{gap:12px;flex-wrap:wrap}
@@ -355,7 +355,7 @@ h1 br{display:none}h1::first-letter{letter-spacing:-.07em}
 .piece #image:has(.detail){height:auto;aspect-ratio:1}
 .piece #image .detail{width:100%;max-height:100%}
 @media(min-width:741px){
- .piece .gallery{margin-left:-28px}
+ .piece .gallery{margin-left:calc(-1 * var(--inset))}
  .piece .bar{margin-bottom:0}
  .piece #panel{align-items:start}
  .piece .details{padding-top:24px}
@@ -521,13 +521,25 @@ h1 br{display:none}h1::first-letter{letter-spacing:-.07em}
  body:has(#menu[aria-expanded=true])::after{content:"";position:fixed;inset:0;background:rgb(0 0 0 / 9%);z-index:3}
 }
 body>header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
-body>header::before,#mobileLinks:not([hidden]){
+body>header::before,#mobileLinks:not([hidden]),dialog > .bar{
  background:rgb(250 249 246 / 82%);
  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)
 }
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
- body>header::before,#mobileLinks:not([hidden]){background:var(--black);-webkit-backdrop-filter:none;backdrop-filter:none}
+ body>header::before,#mobileLinks:not([hidden]),dialog > .bar{background:var(--black);-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 
 html{scroll-padding-top:var(--bar)}
 body>header{position:sticky;top:0;z-index:4;background:transparent}
+
+/* The cross itself carries focus. Keep the full tap target. */
+#dismiss, #menu[aria-expanded="true"]{
+ -webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;
+ background:transparent;border:0;box-shadow:none;outline:none;text-decoration:none;
+}
+:is(#dismiss,#menu[aria-expanded="true"]):focus-visible svg{
+ stroke-width:3; color:#526721;
+}
+@media(forced-colors:active){
+ :is(#dismiss,#menu[aria-expanded="true"]):focus-visible svg{color:Highlight}
+}
