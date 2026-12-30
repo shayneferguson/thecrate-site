@@ -1,6 +1,6 @@
 'use strict';
 const $=s=>document.querySelector(s);
-const asset=name=>name==='crates-WalkPhone'?'store/assets/crates-WalkPhone.webp?v=chest03':(name.startsWith('wax-Walk')||name.startsWith('crates-Walk'))?'store/assets/'+name+'.webp?v=wax01':'store/assets/'+name+'.webp'+(/^(ink-|type-|collection-02\/hip-hop|collection-02\/boom-bap|heather-|B[14]$)/.test(name)?'?v=boxorange01':'');
+const asset=name=>name==='session-WalkPhone'?'store/assets/session-WalkPhone.webp?v=bba2f7fe':name==='crates-WalkPhone'?'store/assets/crates-WalkPhone.webp?v=chest03':(name.startsWith('wax-Walk')||name.startsWith('crates-Walk'))?'store/assets/'+name+'.webp?v=wax01':'store/assets/'+name+'.webp'+(/^(ink-|type-|collection-02\/hip-hop|collection-02\/boom-bap|heather-|B[14]$)/.test(name)?'?v=boxorange01':'');
 const email='rhythmresearch028@gmail.com';
 // Keep each print and its underlying photograph in the same paint.
 function revealPair(event){
