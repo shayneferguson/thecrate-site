@@ -23,6 +23,16 @@ header .mark img{height:1.04em;width:auto;margin-right:.28em}
  .hero[data-look=sweet] .scene>.shot{top:-3vw}
 }
 @media(max-width:350px){.hero .connection{font-size:14px}}
+.hero #headline .people{color:inherit;letter-spacing:-.05em}
+.hero #headline{color:rgb(255 255 255 / 74%)}
+.hero .connection,.hero #featured,.hero .controls{color:rgb(255 255 255 / 84%)}
+.hero .copy .cta{background-color:rgb(255 255 255 / 64%)}
+@media (hover:hover){.hero .copy .cta:hover{background-color:white}}
+.hero .copy .cta:focus-visible{background-color:white}
+@media (prefers-contrast:more){
+ .hero :is(#headline,.connection,#featured,.controls){color:white}
+ .hero .copy .cta{background-color:white}
+}
 </style>
 </head>
 <body id="top" data-hero="session" data-shoot="crates">
@@ -49,7 +59,7 @@ header .mark img{height:1.04em;width:auto;margin-right:.28em}
 <main>
 <section class="hero" data-look="street" aria-labelledby="headline">
 <button class="scene" aria-label="Shop T-shirts"></button><div class="copy">
-<h1 id="headline">Find your people.</h1>
+<h1 id="headline">Find your <span class="people">people</span>.</h1>
 <p class="connection">Sometimes all it takes is a shirt to turn a stranger into someone you know.</p>
 <a class="cta" href="#collection" data-filter="all">Shop collection <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
 <button id="featured"></button>
