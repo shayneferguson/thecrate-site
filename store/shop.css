@@ -463,3 +463,35 @@ h1 br{display:none}h1::first-letter{letter-spacing:-.07em}
 .aligned-mark img{display:block;position:absolute;inset:0;width:100%;height:100%}
 .garment:not(.loaded)>.aligned-mark{visibility:hidden}
 .piece #image .aligned-mark.detail{position:relative;width:calc(100% * (var(--ratio)));height:auto}
+
+/* Full-bleed portrait and print study. Positions use the same 2:3 source. */
+@media(min-width:801px){
+ .hero{min-height:38vw}
+ .hero:not([data-look=street]) .scene{display:grid;grid-template-columns:1fr 1fr}
+ .hero:not([data-look=street]) .scene>.shot{
+  position:relative;inset:auto;transform:none;width:100%;height:100%;aspect-ratio:auto;container-type:size
+ }
+ .hero:not([data-look=street]) .scene>.shot img{
+  position:absolute;left:50%;width:auto;height:max(var(--close,222%),150cqw);
+  top:0;transform:translate(-50%,var(--face,0%))
+ }
+ .hero:not([data-look=street]) .scene>.shot+ .shot img{
+  height:clamp(150cqw,var(--zoom,250%),245cqw);top:48%;transform:translate(var(--center,-50%),calc(-1 * var(--chest)))
+ }
+ .hero:not([data-look=street]):after{
+  background:linear-gradient(0deg,#000e,transparent 61%) left bottom/50% 100% no-repeat,linear-gradient(0deg,#000c,transparent 28%) right bottom/50% 100% no-repeat
+ }
+ .hero[data-look=boom-bap]{--chest:60%;--center:-46%;--face:-3%}
+ .hero[data-look=dirty]{--chest:55%;--close:248%;--face:-6%}
+ .hero[data-look=instrumentalist]{--chest:54%;--face:-2%}
+ .hero[data-look=dusty-fingers]{--chest:64%;--face:-5%}
+ .hero[data-look=beats]{--chest:59.5%;--center:-47.5%;--face:-4%}
+ .hero[data-look=samplist]{--chest:54%;--face:-4%}
+ .hero[data-look=bars]{--chest:52%;--center:-47%;--zoom:275%}
+ .hero[data-look=sweet]{--chest:61%;--face:-3%;--zoom:226%}
+ .hero[data-look=soul-sister]{--chest:60%;--face:-4%}
+ .hero[data-look=rhymes]{--chest:61%;--face:-4%}
+ .hero[data-look=mean]{--chest:57%;--close:243%;--zoom:215%}
+ .hero[data-look=breakbeat]{--chest:51%}
+ .hero[data-look=samples]{--chest:56%}
+}

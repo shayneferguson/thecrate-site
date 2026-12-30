@@ -176,13 +176,19 @@ function display(i){
  }
  const p=find(id),frame='Campaign';
  scene.innerHTML=portrait(p,t);
+ if(matchMedia('(min-width:801px)').matches){
+  const detail=scene.firstElementChild.cloneNode(true);
+  detail.setAttribute('aria-hidden','true');
+  detail.querySelector('img').alt='';
+  scene.append(detail);
+ }
  scene.setAttribute('aria-label','View '+p.title+' '+garmentName(t));
  $('#featured').innerHTML='<span class="row">'+p.title+icon('arrow')+'</span><span>'+(isGrey(t)?garmentName(t):kind(t))+'</span>';
  scene.onclick=$('#featured').onclick=()=>product(p,t,frame);
 }
 display(0);
 collection('all');
-matchMedia('(max-width:800px)').addEventListener('change',()=>{if(current===0)display(0)});
+matchMedia('(max-width:800px)').addEventListener('change',()=>{display(current)});
 $('#prev').onclick=()=>display(current-1);
 $('#next').onclick=()=>display(current+1);
 let start;
