@@ -4,26 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f3f2ed">
-<meta name="description" content="The Crate. Independent T-shirts and hoodies by Rhythm Research. Choose your design and request an order by email.">
-<title>The Crate. — Rhythm Research</title>
+<meta name="description" content="The Crate. Independent T-shirts and hoodies. Choose your design and request an order by email.">
+<title>The Crate.</title>
 <link rel="preload" as="image" href="store/assets/session-WalkPhone.webp?v=bba2f7fe" media="(max-width:800px)" fetchpriority="high">
 <link rel="preload" as="image" href="store/assets/session-WalkWide.webp" media="(min-width:801px)" fetchpriority="high">
 <link rel="stylesheet" href="store/shop.css?v=desktop03">
-<script defer src="store/shop.js?v=bba2f7fe"></script>
-<link rel="icon" type="image/svg+xml" href="store/runout-23.svg?v=e06526">
+<script defer src="store/shop.js?v=circle01"></script>
+<link rel="icon" type="image/svg+xml" href="store/circle.svg">
 <style>
-header .mark img{height:.78em;width:auto;margin-right:.28em}
+header .mark img{height:1.04em;width:auto;margin-right:.28em}
 @media(max-width:355px){header .mark{font-size:20px}}
-@font-face{font-family:Geist;src:url("store/assets/Geist-variable.ttf") format("truetype");font-weight:100 900;font-display:swap}
-.rr-brand{
-  --size:clamp(24px,2.45vw,46px);
-  display:flex;align-items:center;gap:calc(var(--size) * .19);
-  margin-bottom:clamp(6px,.55vw,11px);
-  color:white;font:600 calc(var(--size) * .6)/.9 Geist,"Helvetica Neue",sans-serif;
-  letter-spacing:-.025em;filter:drop-shadow(0 1px 4px #0009)
+
+.hero .connection{margin-top:clamp(10px,1vw,18px);font-size:clamp(15px,1.25vw,22px);line-height:1.28;letter-spacing:-.021em;max-width:min(18em,89vw);text-wrap:balance;font-weight:500;text-shadow:0 1px 5px #0008}
+.hero .copy .cta{margin-top:clamp(14px,1.4vw,24px)}
+@media(max-width:740px){
+ .hero{min-height:calc(119vw + 218px)}
+ .hero:is([data-look=sweet],[data-look=mean]) .scene>.shot{width:100cqw;top:0;transform:translateX(-50%);mask-image:linear-gradient(black 78%,transparent)}
+ .hero[data-look=sweet] .scene>.shot{top:-3vw}
 }
-.rr-brand img{width:auto;height:var(--size)}
-@media(max-width:800px){.rr-brand{--size:clamp(22px,6.25vw,30px)}}
+@media(max-width:350px){.hero .connection{font-size:14px}}
 </style>
 </head>
 <body id="top" data-hero="session" data-shoot="crates">
@@ -42,20 +41,19 @@ header .mark img{height:.78em;width:auto;margin-right:.28em}
 </filter>
 </svg>
 <header>
-<a class="mark" href="#top" aria-label="The Crate home"><img src="store/runout-23.svg?v=e06526" alt="" width="106" height="100">The Crate.</a>
+<a class="mark" href="#top" aria-label="The Crate home"><img src="store/circle.svg" alt="" width="162" height="162">The Crate.</a>
 <nav aria-label="Store"><a href="#collection" data-filter="all">Shop</a><a href="#lookbook">Lookbook</a><button data-info>How to order</button></nav>
 <button id="bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l1 14H3L4 7Zm5 2V6a3 3 0 0 1 6 0v3"/></svg>Bag <span id="count">(0)</span></button>
 <button id="menu" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
 </header>
 <main>
 <section class="hero" data-look="street" aria-labelledby="headline">
-<button class="scene" aria-label="Shop Rhythm Research T-shirts"></button><div class="copy">
-<div class="rr-brand"><img src="store/assets/rr-monogram.svg" width="25" height="33" alt=""><span>RHYTHM<br>RESEARCH</span></div>
+<button class="scene" aria-label="Shop T-shirts"></button><div class="copy">
 <h1 id="headline">Find your people.</h1>
+<p class="connection">Sometimes all it takes is a shirt to turn a stranger into someone you know.</p>
 <a class="cta" href="#collection" data-filter="all">Shop collection <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
 <button id="featured"></button>
 <div class="controls"><button id="prev" aria-label="Previous look"><svg><use href="#arrow"/></svg></button><span id="index" aria-live="polite"></span><button id="next" aria-label="Next look"><svg><use href="#arrow"/></svg></button></div>
-<div class="edition">Rhythm Research &nbsp; / &nbsp; Collection 01</div>
 </section>
 <section id="collection" aria-labelledby="title">
 <div class="toolbar"><h2 id="title">Collection 02<span>.</span></h2>
@@ -75,7 +73,7 @@ header .mark img{height:.78em;width:auto;margin-right:.28em}
 <button aria-controls="looks" aria-pressed="false" data-edition="01">Collection 01</button>
 </div><div id="looks"></div></section>
 </main>
-<footer><a class="mark" href="#top">RHYTHM<br>RESEARCH</a><a href="mailto:rhythmresearch028@gmail.com">rhythmresearch028@gmail.com</a><button data-info>How to order</button><a href="#top">Back to top ↑</a></footer>
+<footer><a class="mark" href="#top">The Crate.</a><a href="mailto:rhythmresearch028@gmail.com">Contact us</a><button data-info>How to order</button><a href="#top">Back to top ↑</a></footer>
 <dialog aria-labelledby="panelTitle"><div class="bar"><h2 id="panelTitle"></h2><button id="dismiss" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button></div><div id="panel"></div></dialog>
 <div id="announce" class="sr" role="status"></div>
 </body></html>
