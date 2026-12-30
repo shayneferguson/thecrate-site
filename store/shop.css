@@ -495,3 +495,12 @@ h1 br{display:none}h1::first-letter{letter-spacing:-.07em}
  .hero[data-look=breakbeat]{--chest:51%}
  .hero[data-look=samples]{--chest:56%}
 }
+
+#image .shot.sleeve{aspect-ratio:2/3}
+#panel .sizes[aria-label="Garment"]{grid-template-columns:1fr 1.45fr 1fr}
+@media(max-width:600px){
+ #collection .filters .jump span{display:none}
+ :is(#collection,#collection-01) .filters{gap:clamp(6px,2.6vw,14px);font-size:clamp(13px,3.7vw,15px)}
+ .filters [data-filter=all]{min-width:30px}
+ #panel .sizes[aria-label="Garment"] button{padding:0 2px;font-size:clamp(13px,3.7vw,15px)}
+}

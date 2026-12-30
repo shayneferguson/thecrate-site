@@ -37,10 +37,11 @@ const additions=[
 const items=[...originals,...additions];
 const find=id=>items.find(p=>p.id===id);
 const isHood=t=>t==='hoodie'||t==='heather-hoodie';
-const isGrey=t=>t==='heather'||t==='heather-hoodie';
-const kind=t=>isHood(t)?'Hoodie':'T-shirt';
-const types=['tee','heather','hoodie','heather-hoodie'];
-const garmentName=t=>(isGrey(t)?'Heather grey ':'Black ')+(isHood(t)?'hoodie':'T-shirt');
+const isLong=t=>t==='long'||t==='heather-long';
+const isGrey=t=>t==='heather-long'||t==='heather'||t==='heather-hoodie';
+const kind=t=>isLong(t)?'Long sleeve':isHood(t)?'Hoodie':'T-shirt';
+const types=['tee','heather','hoodie','heather-hoodie','long','heather-long'];
+const garmentName=t=>(isGrey(t)?'Heather grey ':'Black ')+(isLong(t)?'long sleeve':isHood(t)?'hoodie':'T-shirt');
 const printFile=(p,t)=>(isGrey(t)?'heather-'+p.id:p.art||p.id)+(isHood(t)&&p.id==='instrumentalist'?'-h':'');
 const sizes=['XS','S','M','L','XL','2XL','3XL'];
 const key='thecrate.shop.v1';
@@ -76,7 +77,12 @@ function printMarkup(p,t,cls){
  return '<span class="'+cls+' aligned-mark" style="--ratio:620/'+h+'" '+(alt?'role="img" aria-label="'+alt+'"':'aria-hidden="true"')+'>'+
   part(0,base+6,0,0)+part(rhythm-5,split,edge-126,target-rhythm)+part(split,h,edge-160,target+25-research)+'</span>';
 }
+function sleeve(p,t,detail=false){
+ const file='long-sleeves/'+(detail?'print-':'')+p.id+(isGrey(t)?'-heather':'-black');
+ return '<span class="shot sleeve"><img loading="lazy" alt="'+escapeText(p.title+' '+garmentName(t)+(detail?' print':''))+'" src="'+asset(file)+'"></span>';
+}
 function photo(p,t){
+ if(isLong(t))return sleeve(p,t);
  const hood=isHood(t),wide=hood&&p.id==='instrumentalist';
  const width=(wide?14:p.width)*(hood?525:610)/24/887*100;
  return '<span class="photo '+t+(t==='heather-hoodie'?' hoodie':'')+'" style="--width:'+width+'%;--print-top:'+(p.placement||printTop[p.id])[hood?1:0]+'%"><span class="garment"><img class="blank" src="'+asset(t)+'" alt="">'+printMarkup(p,t,'print')+'</span></span>';
@@ -96,8 +102,8 @@ $('#switchView').onclick=()=>{
 function collection(filter){
  active=filter;
  for(const [group,grid] of [[additions,'#new-grid'],[originals,'#grid']]){
- const list=group.flatMap((p,i)=>(filter==='all'?(i%2?['hoodie','tee']:['tee','hoodie']):[filter]).map((t,j)=>({p,t,j}))).sort((a,b)=>a.j-b.j);
- $(grid).innerHTML=list.map(({p,t})=>'<button class="product" data-id="'+p.id+'" data-type="'+t+'">'+((p.art?newFlat:flat)?photo(p,t):portrait(p,t))+'<span class="row"><strong class="name">'+p.title+'</strong>'+icon('plus')+'</span><span class="meta">'+kind(t)+'</span></button>').join('');
+ const list=group.flatMap((p,i)=>(filter==='long'?['long','heather-long']:filter==='all'?[...(i%2?['hoodie','tee']:['tee','hoodie']),i%2?'heather-long':'long']:[filter]).map((t,j)=>({p,t,j}))).sort((a,b)=>a.j-b.j);
+ $(grid).innerHTML=list.map(({p,t})=>'<button class="product" data-id="'+p.id+'" data-type="'+t+'">'+((p.art?newFlat:flat)?(isLong(t)?sleeve(p,t,true):photo(p,t)):portrait(p,t))+'<span class="row"><strong class="name">'+p.title+'</strong>'+icon('plus')+'</span><span class="meta">'+(isLong(t)?garmentName(t):kind(t))+'</span></button>').join('');
  }
  document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===filter));
  $('#announce').textContent=document.querySelectorAll('.product').length+' garments';
@@ -128,6 +134,7 @@ const scalePhotos=new Set([
  'campaign-80/rhymes-black-tee'
 ]);
 function portrait(p,t){
+ if(isLong(t))return sleeve(p,t);
  const file='campaign-80/'+p.id+(isGrey(t)?'-heather':'-black')+(isHood(t)?'-hoodie':'-tee');
  const version=scalePhotos.has(file)?'scale01':file==='campaign-80/record-collector-black-tee'?'sleeves01':placementPhotos.has(file)?'placement01':file==='campaign-80/soul-brother-black-tee'?'soul01':'rrtight04';
  return '<span class="shot"><img loading="lazy" alt="'+escapeText(p.title+' '+garmentName(t))+'" src="'+asset(file)+'?v='+version+'"></span>';
@@ -137,7 +144,7 @@ document.addEventListener('click',e=>{
  const target=e.target.closest('[data-filter],[data-id],[data-info]');
  if(!target)return;
  if(target.dataset.filter){if(dialog.open)dialog.close();collection(target.dataset.filter)}
- else if(target.dataset.id){product(find(target.dataset.id),target.dataset.type,target.dataset.frame||(target.querySelector('.shot')?'Campaign':''))}
+ else if(target.dataset.id){product(find(target.dataset.id),target.dataset.type,target.dataset.frame||(target.querySelector('.sleeve img[src*="/print-"]')?'Print':target.querySelector('.shot')?'Campaign':''))}
  else info();
 });
 const studio=[
@@ -242,7 +249,7 @@ function info(){
 const step=n=>'<div class="step"><button type="button" aria-label="Decrease quantity" data-delta="-1">−</button><output>'+n+'</output><button type="button" aria-label="Increase quantity" data-delta="1">+</button></div>';
 function product(p,type,frame='',chosen='',qty=1){
  const other=chosen&&!sizes.includes(chosen);
- show(p.title,'<div class="gallery"><div id="image"></div><div id="views"></div></div><div class="details"><p>We’ll email pricing and delivery options before payment.</p><form><strong>Garment</strong><div class="sizes" role="group" aria-label="Garment"><button type="button" data-style="tee">T-shirt</button><button type="button" data-style="hoodie">Hoodie</button></div><div id="colours"><strong>Colour</strong><div class="sizes" role="group" aria-label="Garment colour"><button type="button" data-colour="tee">Black</button><button type="button" data-colour="heather">Heather grey</button></div></div><strong>Preferred size</strong><div class="sizes">'+[...sizes,'Other'].map(s=>'<button type="button" data-size="'+s+'" aria-pressed="'+(chosen===s||Boolean(other&&s==='Other'))+'">'+s+'</button>').join('')+'</div><input id="custom" placeholder="Enter preferred size" aria-label="Other preferred size" maxlength="24" '+(other?'':'hidden')+'><div class="row" style="margin-top:18px"><strong>Quantity</strong>'+step(qty)+'</div><div class="notice" role="alert"></div><button class="cta">Add to bag '+icon('plus')+'</button></form></div>');
+ show(p.title,'<div class="gallery"><div id="image"></div><div id="views"></div></div><div class="details"><p>We’ll email pricing and delivery options before payment.</p><form><strong>Garment</strong><div class="sizes" role="group" aria-label="Garment"><button type="button" data-style="tee">T-shirt</button><button type="button" data-style="long">Long sleeve</button><button type="button" data-style="hoodie">Hoodie</button></div><div id="colours"><strong>Colour</strong><div class="sizes" role="group" aria-label="Garment colour"><button type="button" data-colour="tee">Black</button><button type="button" data-colour="heather">Heather grey</button></div></div><strong>Preferred size</strong><div class="sizes">'+[...sizes,'Other'].map(s=>'<button type="button" data-size="'+s+'" aria-pressed="'+(chosen===s||Boolean(other&&s==='Other'))+'">'+s+'</button>').join('')+'</div><input id="custom" placeholder="Enter preferred size" aria-label="Other preferred size" maxlength="24" '+(other?'':'hidden')+'><div class="row" style="margin-top:18px"><strong>Quantity</strong>'+step(qty)+'</div><div class="notice" role="alert"></div><button class="cta">Add to bag '+icon('plus')+'</button></form></div>');
  dialog.classList.add('piece');
  const input=$('#custom');
  input.value=other?chosen:'';
@@ -250,8 +257,9 @@ function product(p,type,frame='',chosen='',qty=1){
  function gallery(){
   $('#image').classList.toggle('heather-view',isGrey(type));
   const look=studio.find(l=>l.p===p&&l.t===type);
-  const views={'Front':photo(p,type),'Print':printMarkup(p,type,'detail')};
-  views.Campaign=portrait(p,type);
+  const views=isLong(type)?{Campaign:sleeve(p,type),Print:sleeve(p,type,true)}:{'Front':photo(p,type),'Print':printMarkup(p,type,'detail')};
+  if(!isLong(type))views.Campaign=portrait(p,type);
+  if(!Object.hasOwn(views,frame))frame=isLong(type)?'Campaign':'Front';
   if(look)views['On model']='<img class="model" alt="'+look.alt+'" src="'+asset(look.src)+'">';
   if(p===items[0]&&type==='hoodie'){
    views.B4='<span class="shot"><img loading="lazy" alt="Dirty drums. Black hoodie" src="'+asset('B4')+'"></span>';
@@ -270,16 +278,16 @@ function product(p,type,frame='',chosen='',qty=1){
    if(label===(views[frame]?frame:'Front'))btn.click();
   }
  }
- let hoodie=isHood(type),grey=isGrey(type);
+ let style=isLong(type)?"long":isHood(type)?"hoodie":"tee",grey=isGrey(type);
  function updateVariant(){
-  type=hoodie?(grey?'heather-hoodie':'hoodie'):(grey?'heather':'tee');
-  panel.querySelectorAll('[data-style]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.style===(hoodie?'hoodie':'tee')));
+  type=style==='long'?(grey?'heather-long':'long'):style==='hoodie'?(grey?'heather-hoodie':'hoodie'):(grey?'heather':'tee');
+  panel.querySelectorAll('[data-style]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.style===style));
   panel.querySelectorAll('[data-colour]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.colour===(grey?'heather':'tee')));
   gallery();
  }
  updateVariant();
  panel.querySelectorAll('[data-style]').forEach(b=>b.onclick=()=>{
-  hoodie=b.dataset.style==='hoodie';
+  style=b.dataset.style;
   updateVariant();
  });
  panel.querySelectorAll('[data-colour]').forEach(b=>b.onclick=()=>{
