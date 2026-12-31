@@ -53,7 +53,7 @@ const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
 const escapeText=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const dialog=$('dialog'),panel=$('#panel');
 function show(title,body){
- dialog.classList.remove('piece');
+ dialog.classList.remove('piece','quick','checkout','receipt');
  $('#panelTitle').textContent=title;
  panel.innerHTML=body;
  if(!dialog.open)dialog.showModal();
@@ -61,7 +61,7 @@ function show(title,body){
  $('#dismiss').focus({preventScroll:true});
 }
 $('#dismiss').onclick=()=>dialog.close();
-dialog.onclick=e=>{if(e.target===dialog&&e.clientX<dialog.getBoundingClientRect().left)dialog.close()};
+dialog.onclick=e=>{if(e.target===dialog&&(e.clientX<dialog.getBoundingClientRect().left||e.clientY<dialog.getBoundingClientRect().top||e.clientX>=dialog.getBoundingClientRect().right))dialog.close()};
 // Top of artwork as a percentage of the square mockup, tee then hoodie.
 const printTop={
  dirty:[31,33], instrumentalist:[34,37], bars:[32.5,35], beats:[33,35.5],
@@ -103,7 +103,7 @@ function collection(filter){
  active=filter;
  for(const [group,grid] of [[additions,'#new-grid'],[originals,'#grid']]){
  const list=group.flatMap((p,i)=>(filter==='long'?['long','heather-long']:filter==='all'?[...(i%2?['hoodie','tee']:['tee','hoodie']),i%2?'heather-long':'long']:[filter]).map((t,j)=>({p,t,j}))).sort((a,b)=>a.j-b.j);
- $(grid).innerHTML=list.map(({p,t})=>'<button class="product" data-id="'+p.id+'" data-type="'+t+'">'+((p.art?newFlat:flat)?(isLong(t)?sleeve(p,t,true):photo(p,t)):portrait(p,t))+'<span class="row"><strong class="name">'+p.title+'</strong>'+icon('plus')+'</span><span class="meta">'+(isLong(t)?garmentName(t):kind(t))+'</span></button>').join('');
+ $(grid).innerHTML=list.map(({p,t})=>'<article class="product"><button class="openPiece" aria-label="View '+p.title+' '+garmentName(t)+'" data-id="'+p.id+'" data-type="'+t+'">'+((p.art?newFlat:flat)?(isLong(t)?sleeve(p,t,true):photo(p,t)):portrait(p,t))+'</button><div class="row"><button class="name" data-open>'+p.title+'</button><button class="quickPlus" aria-label="Quick add '+p.title+' '+garmentName(t)+'" aria-haspopup="dialog">'+icon('plus')+'</button></div><span class="meta">'+(isLong(t)?garmentName(t):kind(t))+'</span></article>').join('');
  }
  document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===filter));
  $('#announce').textContent=document.querySelectorAll('.product').length+' garments';
@@ -141,6 +141,13 @@ function portrait(p,t){
 }
 
 document.addEventListener('click',e=>{
+ const action=e.target.closest('.quickPlus,[data-open]');
+ if(action){
+  const card=action.closest('.product').querySelector('.openPiece');
+  if(action.hasAttribute('data-open'))card.click();
+  else product(find(card.dataset.id),card.dataset.type,'', '',1,true);
+  return;
+ }
  const target=e.target.closest('[data-filter],[data-id],[data-info]');
  if(!target)return;
  if(target.dataset.filter){if(dialog.open)dialog.close();collection(target.dataset.filter)}
@@ -271,14 +278,25 @@ function info(){
  show('How to order','<h3>Choose your piece.</h3><p>Choose a design, garment, colour and preferred size. You can request a different size using Other.</p><h3>Send your request.</h3><p>Review your bag, then open the email draft and press Send in your email app. You can also copy the request into a new email.</p><h3>Confirm before paying.</h3><p>Rhythm Research will reply with availability, pricing and delivery options. Sending a request doesn’t place a paid order.</p><a class="address" href="mailto:'+email+'">'+email+'</a><a class="cta" href="#collection" data-filter="all">Shop the collection '+icon('arrow')+'</a>');
 }
 const step=n=>'<div class="step"><button type="button" aria-label="Decrease quantity" data-delta="-1">−</button><output>'+n+'</output><button type="button" aria-label="Increase quantity" data-delta="1">+</button></div>';
-function product(p,type,frame='',chosen='',qty=1){
+function product(p,type,frame='',chosen='',qty=1,quick=false){
  const other=chosen&&!sizes.includes(chosen);
  show(p.title,'<div class="gallery"><div id="image"></div><div id="views"></div></div><div class="details"><p>We’ll email pricing and delivery options before payment.</p><form><strong>Garment</strong><div class="sizes" role="group" aria-label="Garment"><button type="button" data-style="tee">T-shirt</button><button type="button" data-style="long">Long sleeve</button><button type="button" data-style="hoodie">Hoodie</button></div><div id="colours"><strong>Colour</strong><div class="sizes" role="group" aria-label="Garment colour"><button type="button" data-colour="tee">Black</button><button type="button" data-colour="heather">Heather grey</button></div></div><strong>Preferred size</strong><div class="sizes">'+[...sizes,'Other'].map(s=>'<button type="button" data-size="'+s+'" aria-pressed="'+(chosen===s||Boolean(other&&s==='Other'))+'">'+s+'</button>').join('')+'</div><input id="custom" placeholder="Enter preferred size" aria-label="Other preferred size" maxlength="24" '+(other?'':'hidden')+'><div class="row" style="margin-top:18px"><strong>Quantity</strong>'+step(qty)+'</div><div class="notice" role="alert"></div><button class="cta">Add to bag '+icon('plus')+'</button></form></div>');
- dialog.classList.add('piece');
+ if(quick){
+  dialog.classList.add('quick');
+  $('#panelTitle').textContent='Quick add';
+  $('.gallery').remove();
+  $('.details p').remove();
+  const group=$('[data-style]').parentNode;
+  group.previousElementSibling.remove();group.remove();
+  $('#custom').nextElementSibling.remove();
+  panel.insertAdjacentHTML('afterbegin','<div class="summary"><div id="mini"></div><div><h3>'+p.title+'</h3><span id="variant"></span></div></div>');
+  $('#colours').nextElementSibling.textContent='Size';
+ }else dialog.classList.add('piece');
  const input=$('#custom');
  input.value=other?chosen:'';
  const size=()=>input.hidden?chosen:input.value.trim();
  function gallery(){
+  if(quick){$('#mini').innerHTML=thumbnail(p,type);$('#variant').textContent=garmentName(type);return}
   $('#image').classList.toggle('heather-view',isGrey(type));
   const look=studio.find(l=>l.p===p&&l.t===type);
   const views=isLong(type)?{Campaign:sleeve(p,type),Print:sleeve(p,type,true)}:{'Front':photo(p,type),'Print':printMarkup(p,type,'detail')};
@@ -335,6 +353,9 @@ function product(p,type,frame='',chosen='',qty=1){
  };
 }
 $('#bag').onclick=viewBag;
+function thumbnail(p,t){
+ return portrait(p,t).replace('loading="lazy"','loading="eager" fetchpriority="high"')
+}
 function viewBag(){
  if(!bag.length){note='';show('Your bag','<p>Your bag is empty.</p><a class="cta" href="#collection" data-filter="all">Shop the collection '+icon('arrow')+'</a>');return}
  show('Your bag',bag.map((x,i)=>'<div class="line" data-line="'+i+'">'+photo(find(x.id),x.type)+'<div><h3>'+find(x.id).title+'</h3><small>'+garmentName(x.type)+' · '+escapeText(x.size)+'</small><div class="row">'+step(x.qty)+'<button class="under" data-remove>Remove</button></div></div></div>').join('')+'<p>Send a request for pricing, availability and delivery. No payment is taken here.</p><button class="cta" id="review">Review request '+icon('arrow')+'</button><button class="under" id="continue">Continue shopping</button>');
